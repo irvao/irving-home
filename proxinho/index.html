@@ -179,8 +179,8 @@ async function liga(){
   function medir(){
     const W = mesa.clientWidth, H = mesa.clientHeight; renderer.setSize(W, H, false);
     const asp = W/H; cam.aspect = asp;
-    const dist = asp < 1.1 ? 11.5/asp*1.05 : 9.1;
-    cam.position.set(0, 3.0, Math.max(9.1, dist)); cam.lookAt(0, 1.2, .9); cam.updateProjectionMatrix();
+    const dist = asp < 1.25 ? 6.6/asp : 9.1;
+    cam.position.set(0, 3.0, Math.max(8.6, dist)); cam.lookAt(0, asp < 1.25 ? 1.0 : 1.2, .9); cam.updateProjectionMatrix();
   }
   new ResizeObserver(medir).observe(mesa); medir();
   mesa.addEventListener('pointermove', e => { const r = mesa.getBoundingClientRect(); mx = (e.clientX - r.left)/r.width - .5; my = (e.clientY - r.top)/r.height - .5; });
