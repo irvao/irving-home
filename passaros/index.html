@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observando Pássaros</title>
+<meta name="description" content="Registro dos pássaros que visitam o comedouro de casa, fotografados por uma câmera e identificados por IA.">
+<meta property="og:title" content="Observando Pássaros">
+<meta property="og:description" content="Registro dos pássaros de casa, atualizado todo dia.">
+<meta property="og:image" content="https://irving.com.br/passaros/aves/canario.webp">
+<link rel="icon" href="aves/canario.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  hushed and luxurious, like a clothbound field guide; captions keep their humour
+   IDEA   a fine birdwatching book: green cloth cover with gold foil, ivory pages, tipped-in prints
+   PICTURE the cover with illustrated birds perched on the gilt frame; prints with photo corners inside
+   COLOUR book-cloth green, gold foil, ivory paper, sepia ink, one rust accent for plate numbers
+   TYPE   Cormorant Garamond (titles, italics) + EB Garamond (text, small caps, old-style figures)
+   LAYOUT cover band full width, then one long paper page holding index, diary (4 days a page) and appendix */
+:root{color-scheme:light;--pano:#1e3829;--pano2:#162b1f;--ouro:#c8a45c;--ouro2:#e6cf94;--papel:#f5efe1;--papel2:#ebe2cc;--tinta:#2b261e;--sepia:#76664e;--fio:#2b261e33;--ferrugem:#a54d22}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--pano2);color:var(--tinta);font:18px/1.6 "EB Garamond",Georgia,serif;font-variant-numeric:oldstyle-nums;overflow-x:clip}
+img{max-width:100%;display:block}
+.ave{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 7px rgba(0,0,0,.28))}
+.sc{font-variant:small-caps;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.capa{position:relative;padding:clamp(48px,5vw,58px) max(5vw,16px) clamp(24px,3vw,32px);background:
+ repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),
+ repeating-linear-gradient(90deg,#00000012 0 1px,transparent 1px 3px),
+ radial-gradient(ellipse at 50% 30%,#2a4a37 0,var(--pano) 45%,var(--pano2) 100%);color:var(--ouro2)}
+.capa .volta{position:absolute;top:18px;left:max(5vw,16px);color:var(--ouro);text-decoration:none;font-size:15px}
+.capa .volta:hover{color:var(--ouro2)}
+.moldura{position:relative;max-width:560px;margin:0 auto;padding:clamp(20px,2.6vw,28px) clamp(20px,5vw,48px);text-align:center;border:1px solid var(--ouro);outline:1px solid #c8a45c66;outline-offset:7px}
+.moldura::before,.moldura::after{content:"❦";position:absolute;left:50%;transform:translateX(-50%);background:var(--pano);color:var(--ouro);padding:0 14px;font-size:20px;line-height:1}
+.moldura::before{top:-11px}.moldura::after{bottom:-11px;transform:translateX(-50%) rotate(180deg)}
+.capa .pre{font-size:15px;color:var(--ouro);margin:0 0 10px}
+.capa h1{margin:0;font:italic 500 clamp(34px,4.6vw,54px)/.95 "Cormorant Garamond",serif;letter-spacing:-.015em;color:transparent;background:linear-gradient(170deg,#f3e2ad 10%,#c8a45c 45%,#f0dca0 60%,#a88540 95%);-webkit-background-clip:text;background-clip:text;text-shadow:0 1px 0 #0000}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:10px auto 8px;max-width:300px;color:var(--ouro)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
+.capa .local{margin:0;font-size:16px;color:var(--ouro2)}
+.capa .fig{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap;margin-top:clamp(18px,2.5vw,26px);text-align:center}
+.capa .fig b{display:block;font:italic 500 clamp(26px,3vw,34px)/1 "Cormorant Garamond",serif;color:var(--ouro2);font-variant-numeric:lining-nums}
+.capa .fig span{font-size:15px;color:var(--ouro)}
+.capa .c1{width:clamp(90px,9vw,124px);right:-44px;top:-56px}
+.capa .c2{width:clamp(90px,9vw,124px);left:-54px;bottom:-26px}
+@media(max-width:600px){.capa .c1{width:76px;right:-8px;top:-54px}.capa .c2{width:70px;left:-14px;bottom:-46px}}
+</style>
+<header class="capa">
+  <a class="volta sc" href="https://irving.com.br">irving.com.br</a>
+  <div class="moldura">
+    <p class="pre sc">Registro dos pássaros de casa</p>
+    <h1>Observando Pássaros</h1>
+    <div class="orn">✦</div>
+    <p class="local sc">Caderno de campo · <span id="ano"></span></p>
+  </div>
+  <div class="fig" id="fig"></div>
+</header>
+
+<style>
+.livro{padding:clamp(20px,4vw,56px) max(3vw,10px) clamp(40px,6vw,80px)}
+.pagina{max-width:1180px;margin:0 auto;background:var(--papel);position:relative;padding:clamp(28px,5vw,72px) clamp(18px,6vw,88px) clamp(36px,5vw,64px);box-shadow:0 30px 60px -20px #000c,0 0 0 1px #00000040;background-image:
+ radial-gradient(ellipse at 50% 0,#fffaf0 0,transparent 70%),
+ radial-gradient(#7a6a5212 1px,transparent 1.2px),
+ linear-gradient(90deg,#0000000f,transparent 4%,transparent 96%,#0000000c);background-size:auto,4px 4px,auto}
+.cabeca{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--sepia);border-bottom:1px solid var(--fio);padding-bottom:10px;margin-bottom:clamp(30px,4vw,48px)}
+.sec{margin-top:clamp(56px,7vw,96px);position:relative}
+.sec:first-of-type{margin-top:0}
+.titulo{text-align:center;margin-bottom:clamp(26px,3vw,40px)}
+.titulo .n{font-size:15px;color:var(--ferrugem)}
+.titulo h2{font:italic 500 clamp(34px,4.6vw,54px)/1.05 "Cormorant Garamond",serif;margin:6px 0 10px;letter-spacing:-.01em}
+.titulo .orn{color:var(--sepia);margin:0 auto;max-width:220px}
+.titulo .orn::before,.titulo .orn::after{background:linear-gradient(90deg,transparent,var(--sepia),transparent)}
+.intro{max-width:62ch;margin:0 auto 34px;font-size:19px;text-align:justify;hyphens:auto}
+.intro::first-letter{float:left;font:600 4.1em/.78 "Cormorant Garamond",serif;margin:.06em .1em 0 0;color:var(--ferrugem)}
+</style>
+<main class="livro">
+<article class="pagina">
+  <img class="ave borda" src="aves/sabia.webp" alt="">
+  <div class="cabeca sc"><span>Observando Pássaros</span><span>Caderno de campo</span></div>
+
+<style>
+.dia{margin-top:clamp(40px,5vw,64px)}
+.dia:first-child{margin-top:0}
+.dia header{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
+.dia header h3{margin:0;font:italic 500 clamp(26px,3vw,34px)/1.1 "Cormorant Garamond",serif;white-space:nowrap}
+.dia header i{flex:1;height:1px;background:var(--fio);align-self:center}
+.dia header span{color:var(--sepia);font-size:15px;white-space:nowrap}
+.mural{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3vw,40px) clamp(18px,2.4vw,32px)}
+.copia{margin:0}
+.foto{position:relative;display:block;width:100%;border:0;cursor:zoom-in;font:inherit;padding:6.5% 6.5% 24%;background:linear-gradient(170deg,#fffefa 0%,#f7f4ec 60%,#efebe1 100%);box-shadow:0 0 0 .5px #00000014,0 1px 1px #0000001f,0 5px 8px -3px #00000038,0 20px 18px -14px #00000066,8px 14px 18px -12px #00000030;transition:transform .35s ease,box-shadow .35s}
+.foto::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#0000000a .6px,transparent .8px) 0 0/3px 3px,linear-gradient(115deg,#ffffff00 40%,#ffffff70 50%,#ffffff00 60%);mix-blend-mode:normal;opacity:.7}
+.foto:focus-visible{outline:2px solid var(--ferrugem);outline-offset:4px}
+.copia{position:relative;z-index:0}
+.copia:nth-child(4n+1) .foto{transform:rotate(-2.2deg)}
+.copia:nth-child(4n+2) .foto{transform:rotate(1.4deg)}
+.copia:nth-child(4n+3) .foto{transform:rotate(-.6deg)}
+.copia:nth-child(4n) .foto{transform:rotate(2.6deg)}
+.copia:hover .foto{transform:rotate(0) translateY(-5px) scale(1.02);box-shadow:0 0 0 .5px #00000014,0 2px 2px #0000001f,0 10px 14px -4px #00000038,0 30px 26px -18px #00000066,10px 20px 24px -14px #00000030}
+.foto .im{display:block;aspect-ratio:1;position:relative;overflow:hidden;background:#2a2d26;background-image:radial-gradient(ellipse at 50% 40%,#8f9a7c 0,#6c7860 55%,#3f463a 100%);box-shadow:inset 0 0 0 1px #00000033,inset 0 2px 4px #00000055}
+.foto .im::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff1f,transparent 40%)}
+.foto .im img,.lupa .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lupa .im{position:relative;overflow:hidden}
+.foto .im span{position:absolute;inset:0;display:grid;place-items:center;font:italic 15px "EB Garamond",serif;color:#ffffff99}
+.copia figcaption{padding:16px 2px 0;font-size:16px;line-height:1.4}
+.copia figcaption .q{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:3px}
+.copia figcaption b{font-weight:500;font-variant:small-caps;letter-spacing:.04em;font-size:17px}
+.copia figcaption time{color:var(--ferrugem);font-style:italic;white-space:nowrap;font-variant-numeric:lining-nums}
+.copia figcaption em{color:var(--sepia)}
+.folio{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:clamp(90px,9vw,120px);padding-top:22px;border-top:1px solid var(--fio)}
+.folio button{font:inherit;color:var(--tinta);background:none;border:1px solid transparent;min-width:44px;min-height:44px;padding:4px 12px;cursor:pointer;border-radius:2px}
+.folio button:hover:not(:disabled){border-color:var(--fio)}
+.folio button:focus-visible{outline:2px solid var(--ferrugem);outline-offset:2px}
+.folio button[aria-current=page]{font:italic 600 22px "Cormorant Garamond",serif;color:var(--ferrugem)}
+.folio button:disabled{opacity:.35;cursor:default}
+.folio .seta{font-style:italic}
+.pagina>.borda{width:clamp(110px,11vw,150px);left:7%;top:0;transform:translateY(-91%)}
+.pe{position:relative}.pousa{width:clamp(90px,8vw,118px);right:5%;top:0;transform:translateY(-90%) scaleX(-1)}
+@media(max-width:600px){.pagina>.borda{width:92px;left:5%}.pousa{width:76px;right:2%}}
+.diario-ave{width:clamp(130px,14vw,190px);right:2%;top:-40px;transform:scaleX(-1)}
+@media(max-width:900px){.mural{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.mural{grid-template-columns:repeat(2,minmax(0,1fr))}.copia figcaption{font-size:15px}.copia figcaption .q{flex-direction:column;gap:0}.dia header{flex-wrap:wrap;gap:4px 12px}.dia header i{display:none}.pagina>.borda{width:clamp(110px,11vw,150px);left:7%;top:0;transform:translateY(-91%)}
+.pe{position:relative}.pousa{width:clamp(90px,8vw,118px);right:5%;top:0;transform:translateY(-90%) scaleX(-1)}
+@media(max-width:600px){.pagina>.borda{width:92px;left:5%}.pousa{width:76px;right:2%}}
+.diario-ave{width:96px;top:-78px;right:-8px}}
+</style>
+  <section class="sec" id="diario">
+    <img class="ave diario-ave" src="aves/voando.webp" alt="">
+    <div class="titulo"><div class="n sc">Primeira parte</div><h2>Diário de visitas</h2><div class="orn">✦</div></div>
+    <div id="dias"></div>
+    <div class="pe"><img class="ave pousa" src="aves/canario.webp" alt=""><nav class="folio" id="folio" aria-label="Páginas do diário"></nav></div>
+  </section>
+
+<style>
+.indice{columns:2 340px;column-gap:64px;max-width:980px;margin:0 auto}
+.esp{break-inside:avoid;display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--fio)}
+.esp .pl{color:var(--ferrugem);font:italic 500 18px "Cormorant Garamond",serif}
+.esp h3{margin:0;font:500 20px/1.2 "EB Garamond",serif;font-variant:small-caps;letter-spacing:.04em}
+.esp em{display:block;color:var(--sepia);font-size:16px}
+.esp .v{text-align:right;font:italic 500 28px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.esp .v small{display:block;font:14px "EB Garamond",serif;color:var(--sepia);font-style:normal;white-space:nowrap}
+.indice-ave{width:clamp(130px,14vw,190px);left:-1%;top:-10px}
+@media(max-width:760px){.indice-ave{width:92px;top:-6px;left:-10px}.cabeca span+span{display:none}}
+</style>
+  <section class="sec">
+    <img class="ave indice-ave" src="aves/rolinha.webp" alt="">
+    <div class="titulo"><div class="n sc">Segunda parte</div><h2>Das espécies observadas</h2><div class="orn">✦</div></div>
+    <p class="intro" id="intro"></p>
+    <div class="indice" id="indice"></div>
+  </section>
+
+<style>
+.graf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);max-width:1000px;margin:0 auto}
+.graf h3{margin:0;font:italic 500 26px/1.15 "Cormorant Garamond",serif}
+.graf p{margin:2px 0 20px;color:var(--sepia);font-size:16px}
+.horas{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:200px;border-bottom:1px solid var(--tinta)}
+.horas div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.horas i{width:100%;background:repeating-linear-gradient(135deg,var(--tinta) 0 1px,transparent 1px 4px);border:1px solid var(--tinta);border-bottom:0}
+.horas .pico i{background:repeating-linear-gradient(135deg,var(--ferrugem) 0 1.5px,transparent 1.5px 4px);border-color:var(--ferrugem)}
+.horas b{font-weight:400;font-size:15px;margin-bottom:4px;font-variant-numeric:lining-nums}
+.eixo{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;font-size:14px;color:var(--sepia);text-align:center;margin-top:6px;font-variant-numeric:lining-nums}
+.ldias div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 1.6em;gap:10px;align-items:center;font-size:16px;padding:3px 0}
+.ldias span{color:var(--sepia);white-space:nowrap}
+.ldias i{height:10px;background:repeating-linear-gradient(135deg,var(--tinta) 0 1px,transparent 1px 4px);border:1px solid var(--tinta)}
+.ldias .hj i{background:repeating-linear-gradient(135deg,var(--ferrugem) 0 1.5px,transparent 1.5px 4px);border-color:var(--ferrugem)}
+.ldias b{font-weight:400;text-align:right;font-variant-numeric:lining-nums}
+.nota{max-width:62ch;margin:0 auto 36px;text-align:center;font-style:italic;font-size:19px}
+@media(max-width:760px){.graf{grid-template-columns:minmax(0,1fr)}.horas,.eixo{gap:3px}.eixo{font-size:12px}.horas b{font-size:13px}}
+.colofao{text-align:center;margin-top:clamp(56px,7vw,90px);color:var(--sepia);font-size:15px}
+.colofao .orn{color:var(--sepia);max-width:160px}
+.colofao .orn::before,.colofao .orn::after{background:linear-gradient(90deg,transparent,var(--sepia),transparent)}
+.colofao a{color:var(--tinta)}
+.prev{margin:18px auto 0;max-width:60ch;font-size:14px;text-align:center;color:var(--sepia)}
+</style>
+  <section class="sec">
+    <div class="titulo"><div class="n sc">Apêndice</div><h2>Dos horários</h2><div class="orn">✦</div></div>
+    <p class="nota" id="nota"></p>
+    <div class="graf">
+      <div><h3>Por hora do dia</h3><p>Todas as visitas somadas, das 5 às 18 horas.</p><div class="horas" id="horas"></div><div class="eixo" id="eixo"></div></div>
+      <div><h3>Por dia</h3><p>Visitas em cada dia de observação.</p><div class="ldias" id="ldias"></div></div>
+    </div>
+  </section>
+
+  <div class="colofao">
+    <div class="orn">✦</div>
+    <p>Fotografias feitas pela câmera do muro de casa, identificadas e legendadas por inteligência artificial, atualizadas uma vez por dia.<br>Ilustrações no estilo das pranchas naturalistas do século XIX. <a href="https://irving.com.br">irving.com.br</a></p>
+  </div>
+</article>
+</main>
+
+<style>
+.lupa{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:#0e1c14ee;backdrop-filter:blur(3px)}
+.lupa.on{display:flex}
+.lupa .prancha{background:var(--papel);width:min(700px,100%,calc(100vh - 120px));max-height:100%;overflow:auto;padding:clamp(14px,2.5vw,26px);box-shadow:0 30px 80px #000c;display:grid;gap:16px}
+.lupa .im{aspect-ratio:1;width:100%;margin:0 auto;outline:1px solid #76664e66;outline-offset:5px;background:#d9d2bf;background-image:repeating-linear-gradient(135deg,#0000 0 6px,#7a6a5214 6px 7px),linear-gradient(160deg,#e2dbc8,#c9bfa6);display:grid;place-items:center;font-style:italic;color:#7a6a52aa}
+.lupa .leg{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.lupa h3{margin:0;font:500 24px/1.2 "EB Garamond",serif;font-variant:small-caps;letter-spacing:.04em}
+.lupa .qd{color:var(--ferrugem);font-style:italic;white-space:nowrap;font-variant-numeric:lining-nums}
+.lupa p{margin:0;color:var(--sepia);font-style:italic;font-size:19px}
+.lupa .sci{color:var(--sepia);font-style:italic;font-size:16px}
+.lupa button{position:absolute;background:none;border:1px solid #c8a45c66;color:var(--ouro2);width:48px;height:48px;border-radius:50%;font:26px/1 "Cormorant Garamond",serif;cursor:pointer}
+.lupa button:hover{border-color:var(--ouro)}
+.lupa button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
+.lupa .fecha{top:16px;right:16px}
+.lupa .ant{left:16px;top:50%;transform:translateY(-50%)}
+.lupa .prox{right:16px;top:50%;transform:translateY(-50%)}
+@media(max-width:700px){.lupa .ant,.lupa .prox{top:auto;bottom:14px;transform:none}.lupa{padding-bottom:76px}}
+</style>
+<div class="lupa" id="lupa" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="fecha" id="lFecha" aria-label="Fechar">×</button>
+  <button class="ant" id="lAnt" aria-label="Foto anterior">‹</button>
+  <div class="prancha"><div class="im" id="lIm"></div><div><div class="leg"><h3 id="lNome"></h3><span class="qd" id="lQd"></span></div><div class="sci" id="lSci"></div></div><p id="lFrase"></p></div>
+  <button class="prox" id="lProx" aria-label="Próxima foto">›</button>
+</div>
+<script>
+{
+
+
+const NOMES={"canario-da-terra":"canário-da-terra","sabia-laranjeira":"sabiá-laranjeira","corruira":"corruíra","sanhaco":"sanhaço-cinzento","passarinho":"passarinho sem nome"};
+const ACENTO={canario:"canário",sabia:"sabiá",corruira:"corruíra",sanhaco:"sanhaço",nao:"não",cafe:"café",manha:"manhã",cardapio:"cardápio",almoco:"almoço",esta:"está",proximo:"próximo",grao:"grão",ja:"já",so:"só",tecnica:"técnica",da:"dá"};
+const acentua=t=>{let s=t.replace(/\b(canario|sabia|corruira|sanhaco|nao|cafe|manha|cardapio|almoco|esta|proximo|grao|ja|so|tecnica)\b/g,m=>ACENTO[m]).replace(/\bda uma\b/g,"dá uma");s=s.charAt(0).toUpperCase()+s.slice(1);return /[.!?]$/.test(s)?s:s+"."};
+const iniciar=D=>{
+const VIS=(D.visitas||[]).filter(v=>v&&v.ts).sort((a,b)=>b.ts-a.ts).map(v=>({ts:+v.ts,b:NOMES[v.b]||String(v.b||"passarinho"),q:+v.q||1,f:acentua(String(v.f||"")),foto:typeof v.foto==="string"&&/^fotos\/[0-9]+\.(jpg|webp)$/.test(v.foto)?v.foto:null}));
+if(!VIS.length){document.getElementById("dias").innerHTML='<p class="intro" style="text-align:center">Nenhuma visita registrada ainda.</p>';return}
+
+const ESP={"sabiá-laranjeira":"Turdus rufiventris","canário-da-terra":"Sicalis flaveola","corruíra":"Troglodytes aedon","tico-tico":"Zonotrichia capensis","bem-te-vi-rajado":"Myiodynastes maculatus","bem-te-vi":"Pitangus sulphuratus","rolinha":"Columbina talpacoti","sanhaço-cinzento":"Thraupis sayaca","urubu":"Coragyps atratus","passarinho sem nome":"Espécie não identificada"};
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tz={timeZone:"America/Sao_Paulo"};
+const F=(ts,o)=>new Intl.DateTimeFormat("pt-BR",Object.assign({},tz,o)).format(new Date(ts*1000));
+const hora=ts=>F(ts,{hour:"2-digit",minute:"2-digit"}).replace(":","h");
+const chave=ts=>F(ts,{year:"numeric",month:"2-digit",day:"2-digit"});
+const H=ts=>+F(ts,{hour:"numeric",hour12:false});
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+const total=VIS.length,ult=VIS[0].ts,prim=VIS[VIS.length-1].ts;
+const cont={},primeira={};VIS.forEach(v=>{cont[v.b]=(cont[v.b]||0)+1;primeira[v.b]=Math.min(primeira[v.b]||Infinity,v.ts)});
+const lista=Object.keys(cont).sort((a,b)=>(a==="passarinho sem nome")-(b==="passarinho sem nome")||cont[b]-cont[a]);
+const nEsp=lista.filter(n=>n!=="passarinho sem nome").length;
+
+document.getElementById("ano").textContent="MMXXVI";
+document.getElementById("fig").innerHTML=`<div><b>${total}</b><span class="sc">visitas registradas</span></div><div><b>${nEsp}</b><span class="sc">espécies</span></div>`;
+
+document.getElementById("intro").textContent=`Desde ${F(prim,{day:"numeric",month:"long"})}, uma câmera vigia o comedouro sobre o muro de casa e cada visitante que pousa entra para este caderno.  A espécie é reconhecida e uma legenda é escrita na hora, nem sempre com a seriedade de um naturalista. Até ${F(ult,{day:"numeric",month:"long"})} foram ${total} visitas de ${nEsp} espécies, listadas abaixo na ordem de quem mais apareceu.`;
+
+document.getElementById("indice").innerHTML=lista.map((n,i)=>`<div class="esp"><span class="pl">${n==="passarinho sem nome"?"·":ROM[i]}</span><div><h3>${esc(cap(n))}</h3><em>${esc(ESP[n]||"")}</em></div><div class="v">${cont[n]}<small>desde ${F(primeira[n],{day:"numeric",month:"short"}).replace(".","")}</small></div></div>`).join("");
+
+const dias=[];VIS.forEach(v=>{const k=chave(v.ts);let d=dias.find(x=>x.k===k);if(!d){d={k,ts:v.ts,vs:[]};dias.push(d)}d.vs.push(v)});
+const POR=4,nPag=Math.ceil(dias.length/POR);let pag=0;
+const copia=v=>`<figure class="copia"><button class="foto" data-i="${VIS.indexOf(v)}" aria-label="Ampliar foto: ${esc(cap(v.b))}, ${hora(v.ts)}"><span class="im">${v.foto?`<img src="${v.foto}" alt="" loading="lazy" decoding="async">`:"<span>fotografia</span>"}</span></button><figcaption><div class="q"><b>${esc(cap(v.b))}${v.q>1?` (${v.q})`:""}</b><time>${hora(v.ts)}</time></div><em>${esc(v.f)}</em></figcaption></figure>`;
+const mostra=(p,rola)=>{
+  pag=Math.max(0,Math.min(nPag-1,p));
+  document.getElementById("dias").innerHTML=dias.slice(pag*POR,pag*POR+POR).map(d=>`<div class="dia"><header><h3>${esc(cap(F(d.ts,{weekday:"long",day:"numeric",month:"long"})))}</h3><i></i><span>${d.vs.length} ${d.vs.length>1?"registros":"registro"}</span></header><div class="mural">${d.vs.map(copia).join("")}</div></div>`).join("");
+  const b=[`<button class="seta" data-p="${pag-1}" ${pag===0?"disabled":""}>‹ anterior</button>`];
+  for(let i=0;i<nPag;i++)b.push(`<button data-p="${i}" ${i===pag?'aria-current="page"':""} aria-label="Página ${i+1}">${ROM[i]}</button>`);
+  b.push(`<button class="seta" data-p="${pag+1}" ${pag===nPag-1?"disabled":""}>próxima ›</button>`);
+  document.getElementById("folio").innerHTML=b.join("");
+  if(rola)document.getElementById("diario").scrollIntoView({behavior:"smooth",block:"start"});
+};
+document.getElementById("folio").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)mostra(+b.dataset.p,true)});
+mostra(0,false);
+const lupa=document.getElementById("lupa");let atual=0,volta=null;
+const abre=i=>{const pg=dias.slice(pag*POR,pag*POR+POR).flatMap(d=>d.vs);const k=Math.max(0,Math.min(VIS.length-1,i));atual=k;const v=VIS[k];
+  document.getElementById("lNome").textContent=cap(v.b)+(v.q>1?` (${v.q})`:"");
+  document.getElementById("lQd").textContent=F(v.ts,{day:"numeric",month:"long"})+", "+hora(v.ts);
+  document.getElementById("lSci").textContent=ESP[v.b]||"";
+  document.getElementById("lFrase").textContent=v.f;
+  const li=document.getElementById("lIm");li.textContent="";if(v.foto){const im=new Image();im.src=v.foto;im.alt=cap(v.b);li.appendChild(im)}else li.textContent="fotografia";
+  document.getElementById("lAnt").disabled=k===0;document.getElementById("lProx").disabled=k===VIS.length-1;
+  if(!lupa.classList.contains("on")){volta=document.activeElement;lupa.classList.add("on");document.body.style.overflow="hidden";document.getElementById("lFecha").focus()}};
+const fecha=()=>{lupa.classList.remove("on");document.body.style.overflow="";if(volta)volta.focus()};
+document.getElementById("dias").addEventListener("click",e=>{const b=e.target.closest(".foto");if(b)abre(+b.dataset.i)});
+document.getElementById("lFecha").addEventListener("click",fecha);
+document.getElementById("lAnt").addEventListener("click",()=>abre(atual-1));
+document.getElementById("lProx").addEventListener("click",()=>abre(atual+1));
+lupa.addEventListener("click",e=>{if(e.target===lupa)fecha()});
+document.addEventListener("keydown",e=>{if(!lupa.classList.contains("on"))return;if(e.key==="Escape")fecha();if(e.key==="ArrowLeft")abre(atual-1);if(e.key==="ArrowRight")abre(atual+1)});
+
+const hs=new Array(24).fill(0);VIS.forEach(v=>hs[H(v.ts)]++);
+const faixa=hs.slice(5,19),hm=Math.max(...faixa);
+document.getElementById("horas").innerHTML=faixa.map(n=>`<div class="${n===hm?"pico":""}">${n?`<b>${n}</b>`:""}<i style="height:${n?Math.max(n/hm*85,2):0}%"></i></div>`).join("");
+document.getElementById("eixo").innerHTML=faixa.map((_,i)=>`<span>${i+5}</span>`).join("");
+const cedo=hs.slice(5,8).reduce((a,b)=>a+b,0);
+document.getElementById("nota").textContent=`Madrugadores, quase todos: ${Math.round(cedo/total*100)}% das visitas acontecem entre as 5 e as 8 horas, assim que clareia. Depois das 18 horas, ninguém aparece.`;
+const dm=Math.max(...dias.map(d=>d.vs.length));
+document.getElementById("ldias").innerHTML=dias.map((d,i)=>`<div class="${i===0?"hj":""}"><span>${F(d.ts,{day:"numeric",month:"short"}).replace(".","")}</span><i style="width:${(d.vs.length/dm*100).toFixed(1)}%"></i><b>${d.vs.length}</b></div>`).join("");
+};
+fetch("dados.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(iniciar).catch(()=>{document.getElementById("dias").innerHTML='<p class="intro" style="text-align:center">Não consegui carregar as visitas agora. Tente de novo daqui a pouco.</p>'});
+}
+</script>
+</body>
+</html>
