@@ -3,295 +3,516 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Observando Pássaros</title>
-<meta name="description" content="Registro dos pássaros que visitam o comedouro de casa, fotografados por uma câmera e identificados por IA.">
-<meta property="og:title" content="Observando Pássaros">
-<meta property="og:description" content="Registro dos pássaros de casa, atualizado todo dia.">
-<meta property="og:image" content="https://irving.com.br/passaros/aves/canario.webp">
+<meta name="color-scheme" content="light">
+<title>Observando Pássaros · Boteco do Canário</title>
+<meta name="description" content="Registro dos pássaros que visitam o comedouro de casa, o Boteco do Canário: fotografados por uma câmera e identificados por IA.">
+<meta property="og:title" content="Observando Pássaros · Boteco do Canário">
+<meta property="og:description" content="Os fregueses do comedouro de casa, atualizado todo dia.">
+<meta property="og:image" content="https://irving.com.br/passaros/arte/placa.webp">
 <link rel="icon" href="aves/canario.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="arte/placa.webp?v=5">
 <style>
-/* VOICE  hushed and luxurious, like a clothbound field guide; captions keep their humour
-   IDEA   a fine birdwatching book: green cloth cover with gold foil, ivory pages, tipped-in prints
-   PICTURE the cover with illustrated birds perched on the gilt frame; prints with photo corners inside
-   COLOUR book-cloth green, gold foil, ivory paper, sepia ink, one rust accent for plate numbers
-   TYPE   Cormorant Garamond (titles, italics) + EB Garamond (text, small caps, old-style figures)
-   LAYOUT cover band full width, then one long paper page holding index, diary (4 days a page) and appendix */
-:root{color-scheme:light;--pano:#1e3829;--pano2:#162b1f;--ouro:#c8a45c;--ouro2:#e6cf94;--papel:#f5efe1;--papel2:#ebe2cc;--tinta:#2b261e;--sepia:#76664e;--fio:#2b261e33;--ferrugem:#a54d22}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--pano2);color:var(--tinta);font:18px/1.6 "EB Garamond",Georgia,serif;font-variant-numeric:oldstyle-nums;overflow-x:clip}
-img{max-width:100%;display:block}
-.ave{position:absolute;pointer-events:none;z-index:3;filter:drop-shadow(0 8px 7px rgba(0,0,0,.28))}
-.sc{font-variant:small-caps;letter-spacing:.06em}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:"Alegreya";src:url("fontes/alegreya-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Alegreya";src:url("fontes/alegreya-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Caveat";src:url("fontes/caveat-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Oswald";src:url("fontes/oswald-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Oswald";src:url("fontes/oswald-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Alfa Slab One";src:url("fontes/alfa-slab-one-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Permanent Marker";src:url("fontes/permanent-marker-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* Boteco do Canario: parede de azulejo, faixa azul, toldo vermelho e branco, pinho do comedouro */
+:root{
+  --azulejo:#f3f4ef;
+  --azulejo-cor:#b3cddc;
+  --rejunte:#cfd5cf;
+  --cal:#efe6d3;          /* parede pintada de cima */
+  --cobalto:#1f3f9e;
+  --cobalto-fundo:#142b72;
+  --toldo:#cf2229;
+  --toldo-fundo:#9b1a20;
+  --esmalte:#f6f1e4;
+  --papel:#fbf7ec;
+  --tinta:#2a241c;
+  --tinta-fraca:#6f6555;
+  --caneta:#1d3a8f;
+  --marcador:#1b1b1b;
+  --canario:#f2c230;
+  --latao:#c9a24a;
+  --giz:#efece1;
+  --giz-fraco:#aab2a6;
+  --titulo:"Alfa Slab One","Rockwell",Georgia,serif;
+  --letreiro:"Oswald","Arial Narrow","Franklin Gothic Medium",sans-serif;
+  --serifa:"Alegreya","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --lapis:"Caveat","Ink Free","Bradley Hand","Segoe Print",cursive;
+  --pincel:"Permanent Marker","Caveat","Segoe Print",cursive;
+  --t:44px;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;background:var(--azulejo);overflow-x:hidden}
+body{margin:0;color:var(--tinta);font-family:var(--serifa);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-color:var(--azulejo);
+  background-image:
+    radial-gradient(ellipse 60% 420px at 50% 220px,#fff8e455,transparent 70%),
+    radial-gradient(circle at 28% 22%,#ffffff8c,transparent 46%),
+    linear-gradient(90deg,var(--rejunte) 1.5px,transparent 1.5px),
+    linear-gradient(var(--rejunte) 1.5px,transparent 1.5px),
+    conic-gradient(var(--azulejo-cor) 25%,var(--azulejo) 0 50%,var(--azulejo-cor) 0 75%,var(--azulejo) 0);
+  background-size:100% 900px,var(--t) var(--t),var(--t) var(--t),var(--t) var(--t),calc(var(--t) * 2) calc(var(--t) * 2);
+  background-repeat:no-repeat,repeat,repeat,repeat,repeat}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--toldo);outline-offset:4px;border-radius:4px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{max-width:100%}
+
+/* ---------- parede de cima: placa, quadro de letras, pôster ---------- */
+.fachada{position:relative;background:var(--cal);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 50% 100% at 50% 0,#fff7e3,transparent 75%);
+  box-shadow:inset 0 -12px 0 var(--cobalto),inset 0 -15px 0 var(--cobalto-fundo),0 6px 10px -6px #0005;padding-bottom:15px}
+.fachada-dentro{position:relative;max-width:1500px;margin:0 auto;padding:16px 30px 18px;display:flex;align-items:center;gap:22px 34px}
+.placa{flex:none;width:290px;height:auto;filter:drop-shadow(0 10px 10px #0004)}
+.feltro{position:relative;flex:none;min-width:290px;padding:12px 20px 13px;border-radius:3px;color:#f4f2ea;font-family:var(--letreiro);font-weight:500;text-transform:uppercase;letter-spacing:.09em;line-height:1.32;
+  background:repeating-linear-gradient(180deg,#141414 0 3px,#1f1f1f 3px 6px);
+  box-shadow:0 0 0 7px #8a5a2b,0 0 0 8px #5e3a16,inset 0 0 18px #000,0 14px 20px -6px #0007;transform:rotate(-1deg)}
+.feltro b{display:block;font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--canario);margin-bottom:3px}
+.feltro span{display:block;font-size:17px;white-space:nowrap}
+.feltro span em{font-style:normal;color:#ffd6d6}
+.feltro p{margin:0;font-size:15px;max-width:30ch;white-space:normal}
+.poster{flex:none;width:122px;height:auto;transform:rotate(3deg);filter:drop-shadow(0 8px 8px #0004)}
+.relogio{flex:none;width:96px;height:auto;filter:drop-shadow(0 8px 8px #0004);align-self:flex-start}
+.tv{flex:none;width:150px;height:auto;filter:drop-shadow(0 10px 8px #0004);align-self:flex-start}
+.beija{animation:pairar 3.2s ease-in-out infinite}
+@keyframes pairar{50%{translate:0 -6px}}
+.porta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+@keyframes pisca{to{visibility:hidden}}
+.neon{font-family:var(--lapis);font-weight:600;font-size:34px;line-height:1;padding:.1em .45em .16em;border:3px solid #ffd7da;border-radius:14px;color:#fff3ec;background:#2a1416;transform:rotate(-4deg);
+  text-shadow:0 0 4px #fff,0 0 10px #ff4d5a,0 0 22px #ff2436,0 0 40px #ff2436;box-shadow:0 0 8px #ff4d5a,0 0 24px #ff243699,inset 0 0 12px #ff243677;animation:pisca 7s infinite}
+.neon.fechado{color:#8a6a6e;border-color:#5d4044;text-shadow:none;box-shadow:0 6px 10px -4px #0006;animation:none}
+@keyframes pisca{0%,93%,100%{opacity:1}94%{opacity:.35}95%{opacity:1}96.5%{opacity:.5}97.5%{opacity:1}}
+.fora{font-family:var(--letreiro);font-weight:500;font-size:14px;letter-spacing:.06em;color:var(--cobalto);text-underline-offset:3px}
+.fora:hover{color:var(--toldo)}
+
+/* ---------- o salao ---------- */
+.salao{max-width:1500px;margin:0 auto;padding:44px 30px 40px;overflow-x:clip;overflow-y:visible}
+.folhas{display:grid;grid-template-columns:300px minmax(0,1fr);gap:46px;align-items:start}
+
+/* lousa dos fregueses, com moldura de pinho e um tico-tico em cima */
+.lista{position:sticky;top:76px;max-height:calc(100vh - 92px);display:flex;flex-direction:column;padding:13px;border-radius:5px;
+  background:url("arte/pinho.webp?v=4") 0 0/300px auto;
+  box-shadow:inset 2px 2px 0 #ffe7b866,inset -2px -2px 0 #5a35104d,inset 0 0 0 1px #6b3f12,0 26px 34px -16px #000b,0 6px 10px #0004}
+.pousado{position:absolute;z-index:3;right:14px;top:-62px;width:96px;height:auto;filter:drop-shadow(0 4px 3px #0004);pointer-events:none}
+.quadro{min-height:0;overflow:auto;padding:16px 16px 12px;background:#1f2824 url("arte/lousa.webp?v=4") center/cover;border-radius:2px;color:var(--giz);box-shadow:inset 0 3px 9px #000c,inset 0 0 0 1px #000;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.lista::after{content:"";position:absolute;left:8px;right:8px;bottom:-12px;height:14px;border-radius:2px 2px 5px 5px;background:url("arte/pinho.webp?v=4") 0 60%/300px auto;box-shadow:inset 0 2px 0 #ffe7b855,0 8px 10px -4px #0008}
+.lista::before{content:"";position:absolute;z-index:2;right:44px;bottom:-9px;width:46px;height:9px;border-radius:3px;background:linear-gradient(#fff,#d9d6cc);box-shadow:0 1px 1px #0005;transform:rotate(-4deg)}
+.lista h2{font-family:var(--lapis);font-weight:600;font-size:34px;line-height:1;margin:0;text-align:center;color:var(--giz)}
+.giz-sub{display:block;text-align:center;font-family:var(--lapis);font-size:19px;color:var(--canario);margin:2px 0 10px;opacity:.92}
+.lista ul{list-style:none;margin:0;padding:0}
+.linha{display:grid;grid-template-columns:20px 1fr auto;column-gap:9px;align-items:baseline;width:100%;padding:6px 6px 6px 2px;border-bottom:1.5px dashed #ffffff24;border-radius:3px;font-family:var(--lapis);color:var(--giz)}
+.linha:hover{background:#ffffff0c}
+.linha .marca{width:15px;height:15px;border:2px solid var(--giz-fraco);border-radius:2px;align-self:center;position:relative}
+.linha[aria-pressed="true"] .marca{border-color:var(--canario)}
+.linha[aria-pressed="true"] .marca::after{content:"";position:absolute;left:3px;top:-6px;width:6px;height:13px;border:solid var(--canario);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.linha .nome{font-size:24px;line-height:1.1}
+.linha[aria-pressed="true"] .nome{color:var(--canario)}
+.linha .conta{font-size:24px;font-variant-numeric:tabular-nums}
+.linha .nota{grid-column:2 / 4;font-size:17.5px;color:var(--giz-fraco);line-height:1.1}
+.linha.geral .nome{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#ffffff44}
+.dica{font-family:var(--lapis);font-size:18.5px;line-height:1.15;color:var(--giz-fraco);margin:12px 2px 0}
+.aviso-casa{font-family:var(--lapis);font-size:21px;line-height:1.05;text-align:center;color:var(--canario);margin:14px 0 2px;padding-top:10px;border-top:1.5px dashed #ffffff24}
+
+/* o dia: aviso escrito a pincel num papel colado com fita */
+.dia{margin:0 0 50px}
+.dia h2{position:relative;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 54px;padding:12px 24px 10px;font-family:var(--pincel);font-weight:400;font-size:25px;line-height:1.15;color:var(--marcador);background:var(--papel);
+  box-shadow:0 1px 0 #0001,0 10px 16px -8px #0006;transform:rotate(-1.2deg)}
+.dia h2::before,.dia h2::after{content:"";position:absolute;top:-10px;width:62px;height:22px;background:#efe2b3d9;box-shadow:0 1px 2px #0002}
+.dia h2::before{left:-14px;transform:rotate(-28deg)}.dia h2::after{right:-14px;transform:rotate(26deg)}
+.dia h2 .hoje{color:var(--toldo)}
+.dia h2 small{font-family:var(--pincel);font-size:18px;color:var(--toldo);white-space:nowrap}
+.mural{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:40px 30px;grid-auto-flow:dense;perspective:1400px}
+
+/* retratos dos fregueses: quadro pendurado no prego, com paspatur */
+.foto{position:relative;display:block;align-self:start;width:100%;color:var(--tinta);--rx:0deg;--ry:0deg;transform:rotate(var(--giro,0deg)) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.foto::before,.foto::after{content:none}
+.foto:hover,.foto:focus-visible{transition:transform .12s ease-out}
+.moldura{position:relative;display:block;padding:11px;border-radius:2px;background:url("arte/pinho.webp?v=4") 0 0/300px auto;
+  box-shadow:inset 2px 2px 0 #ffe7b880,inset -2px -2px 0 #6b3f1266,inset 0 0 0 1px #7a4a1a,0 22px 26px -14px #000a,0 5px 8px #0004;transition:box-shadow .3s}
+.foto.escura .moldura{background:linear-gradient(135deg,#5a3a24,#2e1c10 60%,#4a2f1c);box-shadow:inset 2px 2px 0 #a97a5466,inset -2px -2px 0 #0008,inset 0 0 0 1px #1a0f08,0 22px 26px -14px #000a,0 5px 8px #0004}
+.foto:hover .moldura{box-shadow:inset 2px 2px 0 #ffe7b880,inset -2px -2px 0 #6b3f1266,inset 0 0 0 1px #7a4a1a,0 36px 40px -18px #000c,0 10px 14px #0005}
+/* molduras geradas (border-image) */
+.foto.m .moldura{padding:0;background:none;border:18px solid transparent;border-radius:0;box-shadow:0 22px 26px -14px #000a,0 5px 8px #0004}
+.foto.m:hover .moldura{box-shadow:0 36px 40px -18px #000c,0 10px 14px #0005}
+.foto.m .brilho{inset:0}
+.foto.azul .moldura{border-image:url("arte/mold-azul.webp?v=5") 77 / 19px stretch;border-width:19px}
+.foto.azul2 .moldura{border-image:url("arte/mold-azul2.webp?v=5") 82 / 19px stretch;border-width:19px}
+.foto.azul3 .moldura{border-image:url("arte/mold-azul3.webp?v=5") 77 / 19px stretch;border-width:19px}
+.foto.azul4 .moldura{border-image:url("arte/mold-azul4.webp?v=5") 75 / 19px stretch;border-width:19px}
+.foto.azul5 .moldura{border-image:url("arte/mold-azul5.webp?v=5") 77 / 19px stretch;border-width:19px}
+.foto.azul6 .moldura{border-image:url("arte/mold-azul6.webp?v=5") 74 / 19px stretch;border-width:19px}
+.foto.destaque.m .moldura{border-width:30px;border-image-width:30px}
+.foto.destaque.m .brilho{inset:0}
+.paspatur{position:relative;display:block;padding:9px 9px 10px;background:var(--papel);box-shadow:inset 0 2px 4px #0005,inset 0 0 0 1px #00000014}
+.janela{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#cfc6b2;box-shadow:0 0 0 1px #0002,inset 0 0 10px #0006}
+.janela img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transform-origin:0 0}
+.brilho{position:absolute;inset:11px;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff2e 42%,#ffffff10 50%,transparent 58%);background-size:220% 100%;background-position:var(--bx,70%) 0;mix-blend-mode:screen;transition:background-position .3s}
+.estrela{position:absolute;right:7px;top:7px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;
+  background:radial-gradient(circle,#d8262e 0 54%,transparent 55%),repeating-conic-gradient(#b81d24 0 9deg,#7d1016 9deg 18deg);box-shadow:0 3px 5px #000a,inset 0 0 0 1px #0004;text-shadow:0 1px 0 #0006}
+.faixa{position:absolute;left:-6px;bottom:12px;padding:5px 14px 4px 12px;color:#2a1f05;font-family:var(--letreiro);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(180deg,#ffe58a,var(--canario) 45%,#d19e14);box-shadow:0 3px 6px #0006;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%)}
+.legenda{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:9px}
+.quem{font-family:var(--letreiro);font-weight:500;font-size:19px;line-height:1.15;color:#152a6b;overflow-wrap:anywhere}
+.hora{font-family:var(--letreiro);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;color:var(--toldo-fundo);border:1.5px solid currentColor;border-radius:4px;padding:0 6px;white-space:nowrap}
+.frase{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--lapis);font-size:20px;line-height:1.1;color:var(--caneta);margin-top:4px;min-height:2.2em}
+.foto.destaque{grid-column:span 2;grid-row:span 2}
+.foto.destaque .moldura{padding:15px}
+.foto.destaque .brilho{inset:15px}
+.foto.destaque .paspatur{padding:13px 13px 14px}
+.foto.destaque .quem{font-size:30px}
+.foto.destaque .hora{font-size:17px}
+.foto.destaque .frase{font-size:29px;-webkit-line-clamp:3;min-height:0;margin-top:6px}
+.foto .visita{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 3px #0005)}
+.foto.destaque .visita{left:18px;top:-58px;width:132px}
+.foto .visita.pousa{right:-8px;top:-64px;width:92px}
+.foto .visita.beija{right:-34px;top:-40px;width:96px}
+
+/* enfeites da parede no meio dos retratos */
+.enfeite{position:relative;display:flex;align-items:center;justify-content:center;align-self:center;pointer-events:none}
+.enfeite img{width:100%;height:auto;filter:drop-shadow(0 12px 12px #0004)}
+.enfeite.cardapio img{max-width:200px;transform:rotate(1.5deg)}
+.enfeite.fiado img{max-width:240px;transform:rotate(-4deg)}
+.enfeite.plaqueta img{max-width:210px;transform:rotate(2deg)}
+
+.vazio{max-width:54ch;color:var(--tinta-fraca);font-size:19px;margin:20px 0;padding:24px 26px;background:var(--papel);box-shadow:0 18px 26px -12px #0007;transform:rotate(-1deg);border-radius:2px}
+.vazio b{display:block;font-family:var(--pincel);font-weight:400;font-size:28px;color:var(--toldo);line-height:1.1;margin-bottom:8px}
+
+/* ---------- o chao do boteco: engradados, mesa de plastico e o sabia ---------- */
+.rodape{position:relative;margin-top:20px;overflow:hidden}
+.rodape::before{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;
+  background:linear-gradient(180deg,#0000003d,transparent 30%),linear-gradient(90deg,#00000024 1.5px,transparent 1.5px) 0 0/64px 64px,linear-gradient(#00000024 1.5px,transparent 1.5px) 0 0/64px 64px,linear-gradient(180deg,#a64b2f,#8a3822);box-shadow:inset 0 3px 0 #6e2a18}
+.rodape-dentro{position:relative;max-width:1500px;margin:0 auto}
+.rodape-dentro::after{content:"";display:block;height:300px}
+.rodape img{position:absolute;bottom:40px;height:auto;filter:drop-shadow(0 14px 8px #0005)}
+.rodape .engradados{left:20px;width:180px}
+.rodape .mesa{left:50%;width:420px;margin-left:-210px;bottom:34px}
+.rodape .sabia{right:110px;width:190px;bottom:44px}
+.rodape .rolinha{right:330px;width:150px;bottom:48px}
+.assinatura{position:relative;width:fit-content;max-width:min(640px,92vw);margin:10px auto 0;padding:14px 26px 12px;background:#f6ecd4;border:3px solid var(--cobalto-fundo);border-radius:6px;box-shadow:0 6px 14px #0003;text-align:center;font-family:var(--pincel);font-size:22px;line-height:1.25;color:var(--cobalto-fundo);transform:rotate(-1deg)}
+.assinatura small{display:block;font-family:var(--letreiro);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-fraca);margin-top:6px}
+
+/* ---------- foto grande ---------- */
+.mesa-foto{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(ellipse 80% 70% at 50% 35%,#2b2a26,#0d0c0a 80%)}
+.mesa-foto:fullscreen{background:#0a0908}
+.palco{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px 70px 8px;touch-action:none}
+.palco img{max-width:100%;max-height:100%;width:auto;height:auto;min-height:0;padding:10px;background:var(--papel);border:14px solid #c4924f;border-image:url("arte/pinho.webp?v=4") 60 / 14px round;box-shadow:0 30px 60px -20px #000,0 0 0 1px #0006;cursor:zoom-in;transition:transform .16s ease;will-change:transform;user-select:none;-webkit-user-drag:none}
+.palco.perto img{cursor:zoom-out}
+.vira{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:50px;height:78px;border-radius:8px;color:#fff;font-size:38px;line-height:76px;text-align:center;background:linear-gradient(180deg,#2a52bf,#1b3a8f);box-shadow:inset 0 0 0 2px var(--esmalte),0 8px 16px -6px #000c}
+.vira:hover{filter:brightness(1.15)}
+.vira.antes{left:10px}.vira.depois{right:10px}
+.vira:disabled{opacity:.25;cursor:default;filter:none}
+.ficha{padding:14px 28px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:end;max-width:1200px;width:100%;margin:0 auto}
+.ficha h3{margin:0;font-family:var(--titulo);font-weight:400;font-size:30px;line-height:1.1;color:var(--esmalte)}
+.ficha .quando{color:#c9c2b2}
+.ficha .dito{font-family:var(--lapis);font-size:27px;line-height:1.1;color:var(--canario);margin-top:3px}
+.botoes{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+.botao{padding:8px 15px 7px;border-radius:7px;color:var(--esmalte);font-family:var(--letreiro);font-weight:500;font-size:15px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;
+  background:linear-gradient(172deg,#ffffff26 0 35%,transparent 36%),linear-gradient(180deg,#2a52bf,#1b3a8f);box-shadow:inset 0 0 0 2px #ffffffb0,0 6px 12px -6px #000c}
+.botao:hover{filter:brightness(1.15)}
+.botao.marcado{background:linear-gradient(172deg,#ffffff40 0 35%,transparent 36%),linear-gradient(180deg,#ffd75a,#e0a91a);color:#2a1f05}
+.botao.perigo:hover{background:linear-gradient(172deg,#ffffff26 0 35%,transparent 36%),linear-gradient(180deg,#e2353c,#a81d24);filter:none}
+.botao.firme{background:linear-gradient(172deg,#ffffff26 0 35%,transparent 36%),linear-gradient(180deg,#e2353c,#a81d24)}
+.emenda{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding-top:6px}
+.emenda label,.emenda span{font-family:var(--lapis);font-size:23px;color:var(--canario)}
+.emenda input{font:inherit;font-family:var(--lapis);font-size:23px;padding:4px 12px;min-width:240px;background:var(--papel);color:var(--caneta);border:0;border-radius:4px;box-shadow:inset 0 2px 4px #0004}
+
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) rotate(-1.5deg);z-index:30;background:var(--papel);color:var(--tinta);padding:12px 18px;border-radius:2px;box-shadow:0 14px 30px #0008;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 30px);font-family:var(--pincel);font-size:20px;line-height:1.15}
+.aviso button{font-family:var(--letreiro);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--toldo-fundo);text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1380px){
+  .tv{display:none}
+  .placa{width:270px}
+}
+@media (max-width:1150px){
+  .poster,.relogio{display:none}
+}
+@media (max-width:820px){
+  body{font-size:16px;--t:36px}
+  .fachada-dentro{flex-wrap:wrap;justify-content:center;padding:12px 14px 14px;gap:14px}
+  .placa{width:min(230px,60vw)}
+  .feltro{min-width:0;width:100%;transform:none;padding:9px 12px 10px;display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:10px}
+  .feltro b{grid-column:1 / -1;font-size:12px}
+  .feltro span{font-size:12px;letter-spacing:.05em}
+  .feltro span:nth-of-type(2){grid-row:3}
+  .feltro p{grid-column:1 / -1}
+  .porta{position:static;margin:0;order:1}
+  .feltro{order:2}
+  .neon{font-size:20px;border-width:2px}
+      .fora{display:none}
+  .salao{padding:30px 14px 30px}
+  .folhas{grid-template-columns:minmax(0,1fr);gap:34px}
+  .lista{position:relative;top:0;max-height:none;padding:9px}
+  .pousado{width:70px;top:-46px}
+  .quadro{padding:10px 10px 8px;overflow:visible}
+  .lista h2{font-size:26px}
+  .giz-sub,.linha .marca,.linha .nota,.dica,.aviso-casa{display:none}
+  .lista ul{display:flex;gap:8px;overflow-x:auto;padding:8px 0 6px;scrollbar-width:thin}
+  .linha{grid-template-columns:auto auto;column-gap:7px;width:auto;flex:none;padding:3px 12px;border:1.5px dashed #ffffff55;border-radius:18px;white-space:nowrap}
+  .linha .nome,.linha .conta{font-size:21px}
+  .linha[aria-pressed="true"]{border-color:var(--canario);border-style:solid}
+  .dia h2{font-size:19px;padding:9px 16px 8px;margin-bottom:46px}
+  .dia h2 small{font-size:15px}
+  .mural{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+  .moldura{padding:7px}
+  .brilho{inset:7px}
+  .paspatur{padding:6px 6px 7px}
+  .quem{font-size:16px}
+  .hora{font-size:12.5px;padding:0 4px}
+  .frase{font-size:18px}
+  .foto.destaque .moldura{padding:10px}
+  .foto.destaque .brilho{inset:10px}
+  .foto.m .moldura{padding:0;border-width:12px;border-image-width:12px}
+  .foto.destaque.m .moldura{padding:0;border-width:18px;border-image-width:18px}
+  .foto.m .brilho,.foto.destaque.m .brilho{inset:0}
+  .foto.destaque .paspatur{padding:8px}
+  .foto.destaque .quem{font-size:23px}
+  .foto.destaque .frase{font-size:23px}
+  .foto.destaque .visita{width:96px;top:-44px}
+  .foto .visita.pousa{width:68px;top:-48px;right:-4px}
+  .foto .visita.beija{width:70px;right:-10px;top:-34px}
+  .faixa{font-size:11px}
+  .enfeite.cardapio img{max-width:150px}.enfeite.fiado img,.enfeite.plaqueta img{max-width:160px}
+  .rodape-dentro::after{height:200px}
+  .rodape::before{height:64px}
+  .rodape img{bottom:26px}
+  .rodape .engradados{left:6px;width:100px}
+  .rodape .mesa{width:230px;margin-left:-95px;bottom:22px}
+  .rodape .sabia{right:4px;width:110px;bottom:30px}
+  .rodape .rolinha{display:none}
+  .assinatura{font-size:17px;padding:10px 14px}
+  .palco{padding:12px 8px 70px}
+  .palco img{padding:6px;border-width:9px;border-image-width:9px}
+  .vira{top:auto;bottom:8px;transform:none;width:46px;height:54px;line-height:52px;font-size:32px}
+  .ficha{grid-template-columns:minmax(0,1fr);padding:8px 14px 14px}
+  .ficha h3{font-size:24px}
+  .ficha .dito{font-size:22px}
+  .botoes{justify-content:flex-start}
+  .emenda input{min-width:0;flex:1 1 160px}
+}
+@media (prefers-reduced-motion:reduce){
+  .foto,.palco img{transition:none}
+  .foto{transform:none}
+  .neon,.beija,}
+/* ---------- só no site público ---------- */
+.volta{font-family:var(--letreiro);font-weight:500;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalto);text-decoration:none;padding:6px 12px;border:2px solid currentColor;border-radius:6px;background:#ffffff80}
+.volta:hover{color:var(--toldo)}
+.feltro span{white-space:normal}
+.lista ul li.linha{cursor:default}
+.lista .linha{grid-template-columns:34px 1fr auto}
+.linha .marca{border:0;width:auto;font-family:var(--lapis);font-size:19px;color:var(--canario);text-align:right}
+.linha .nota i{font-style:italic}
+.paginas{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:10px 0 0}
+.paginas .botao{min-width:46px;min-height:44px;text-align:center}
+.paginas .botao:disabled{opacity:.35;cursor:default;filter:none}
+.semfoto{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--lapis);font-size:20px;color:#fff9}
+.balcao{position:relative;margin:60px auto 0;max-width:1180px;padding:13px;border-radius:5px;background:url("arte/pinho.webp?v=4") 0 0/300px auto;
+  box-shadow:inset 2px 2px 0 #ffe7b866,inset -2px -2px 0 #5a35104d,inset 0 0 0 1px #6b3f12,0 26px 34px -16px #000b,0 6px 10px #0004}
+.balcao .quadro{padding:22px clamp(16px,3vw,40px) 26px}
+.balcao h2{font-family:var(--lapis);font-weight:600;font-size:40px;line-height:1;margin:0;text-align:center;color:var(--giz)}
+.balcao .giz-sub{font-size:21px;max-width:62ch;margin:6px auto 22px}
+.graf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,60px)}
+.graf h3{margin:0;font-family:var(--lapis);font-weight:600;font-size:28px;color:var(--giz)}
+.graf p{margin:0 0 16px;font-family:var(--lapis);font-size:19px;color:var(--giz-fraco)}
+.horas{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:190px;border-bottom:2px solid #efece1bb}
+.horas div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.horas i{width:100%;background:repeating-linear-gradient(135deg,#efece1cc 0 2px,transparent 2px 5px);border:2px solid #efece1cc;border-bottom:0;border-radius:3px 3px 0 0}
+.horas .pico i{background:repeating-linear-gradient(135deg,var(--canario) 0 2px,transparent 2px 5px);border-color:var(--canario)}
+.horas b{font-family:var(--lapis);font-weight:600;font-size:19px;color:var(--giz);margin-bottom:2px}
+.horas .pico b{color:var(--canario)}
+.eixo{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;font-family:var(--lapis);font-size:18px;color:var(--giz-fraco);text-align:center;margin-top:4px}
+.ldias div{display:grid;grid-template-columns:4.4em minmax(0,1fr) 1.8em;gap:10px;align-items:center;font-family:var(--lapis);font-size:20px;color:var(--giz);padding:1px 0}
+.ldias span{color:var(--giz-fraco);white-space:nowrap}
+.ldias i{height:11px;background:repeating-linear-gradient(135deg,#efece1cc 0 2px,transparent 2px 5px);border:2px solid #efece1cc;border-radius:2px}
+.ldias .hj i{background:repeating-linear-gradient(135deg,var(--canario) 0 2px,transparent 2px 5px);border-color:var(--canario)}
+.ldias b{font-weight:600;text-align:right}
+.balcao::after{content:"";position:absolute;left:8px;right:8px;bottom:-12px;height:14px;border-radius:2px 2px 5px 5px;background:url("arte/pinho.webp?v=4") 0 60%/300px auto;box-shadow:inset 0 2px 0 #ffe7b855,0 8px 10px -4px #0008}
+.ficha .sci{color:#a9a294;margin-left:6px}
+.palco img[hidden]{display:none}
+@media (max-width:820px){
+  .volta{font-size:12px;padding:4px 8px}
+  .folhas>main{order:1}.folhas>.lista{order:2}
+  .lista .giz-sub,.lista .aviso-casa{display:block}
+  .lista ul{display:block;overflow:visible;padding:0}
+  .lista ul li.linha{display:grid;grid-template-columns:34px 1fr auto;column-gap:9px;width:100%;border:0;border-bottom:1.5px dashed #ffffff24;border-radius:0;padding:6px 4px;white-space:normal}
+  .lista .linha .marca,.lista .linha .nota{display:block}
+  .pousado{width:70px;top:-46px}
+  .graf{grid-template-columns:minmax(0,1fr)}
+  .horas,.eixo{gap:3px}.eixo{font-size:14px}.horas b{font-size:15px}
+  .balcao{margin-top:44px;padding:9px}
+  .balcao h2{font-size:30px}
+  .paginas .botao{padding:8px 11px 7px}
+}
 </style>
 </head>
 <body>
-
-<style>
-.capa{position:relative;padding:clamp(48px,5vw,58px) max(5vw,16px) clamp(24px,3vw,32px);background:
- repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px),
- repeating-linear-gradient(90deg,#00000012 0 1px,transparent 1px 3px),
- radial-gradient(ellipse at 50% 30%,#2a4a37 0,var(--pano) 45%,var(--pano2) 100%);color:var(--ouro2)}
-.capa .volta{position:absolute;top:18px;left:max(5vw,16px);color:var(--ouro);text-decoration:none;font-size:15px}
-.capa .volta:hover{color:var(--ouro2)}
-.moldura{position:relative;max-width:560px;margin:0 auto;padding:clamp(20px,2.6vw,28px) clamp(20px,5vw,48px);text-align:center;border:1px solid var(--ouro);outline:1px solid #c8a45c66;outline-offset:7px}
-.moldura::before,.moldura::after{content:"❦";position:absolute;left:50%;transform:translateX(-50%);background:var(--pano);color:var(--ouro);padding:0 14px;font-size:20px;line-height:1}
-.moldura::before{top:-11px}.moldura::after{bottom:-11px;transform:translateX(-50%) rotate(180deg)}
-.capa .pre{font-size:15px;color:var(--ouro);margin:0 0 10px}
-.capa h1{margin:0;font:italic 500 clamp(34px,4.6vw,54px)/.95 "Cormorant Garamond",serif;letter-spacing:-.015em;color:transparent;background:linear-gradient(170deg,#f3e2ad 10%,#c8a45c 45%,#f0dca0 60%,#a88540 95%);-webkit-background-clip:text;background-clip:text;text-shadow:0 1px 0 #0000}
-.orn{display:flex;align-items:center;gap:14px;justify-content:center;margin:10px auto 8px;max-width:300px;color:var(--ouro)}
-.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--ouro),transparent)}
-.capa .local{margin:0;font-size:16px;color:var(--ouro2)}
-.capa .fig{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap;margin-top:clamp(18px,2.5vw,26px);text-align:center}
-.capa .fig b{display:block;font:italic 500 clamp(26px,3vw,34px)/1 "Cormorant Garamond",serif;color:var(--ouro2);font-variant-numeric:lining-nums}
-.capa .fig span{font-size:15px;color:var(--ouro)}
-.capa .c1{width:clamp(90px,9vw,124px);right:-44px;top:-56px}
-.capa .c2{width:clamp(90px,9vw,124px);left:-54px;bottom:-26px}
-@media(max-width:600px){.capa .c1{width:76px;right:-8px;top:-54px}.capa .c2{width:70px;left:-14px;bottom:-46px}}
-</style>
-<header class="capa">
-  <a class="volta sc" href="https://irving.com.br">irving.com.br</a>
-  <div class="moldura">
-    <p class="pre sc">Registro dos pássaros de casa</p>
-    <h1>Observando Pássaros</h1>
-    <div class="orn">✦</div>
-    <p class="local sc">Caderno de campo · <span id="ano"></span></p>
+<header class="fachada">
+  <div class="fachada-dentro">
+    <h1 class="sr">Observando Pássaros: o Boteco do Canário, registro dos pássaros de casa</h1>
+    <img class="placa" src="arte/placa.webp?v=5" alt="Boteco do Canário" width="1100" height="636">
+    <div class="feltro" id="resumo"><p>Abrindo o boteco...</p></div>
+    <img class="poster" src="arte/poster.webp?v=4" alt="" width="431" height="600">
+    <img class="relogio" src="arte/relogio.webp?v=4" alt="" width="346" height="420">
+    <img class="tv" src="arte/tv.webp?v=4" alt="" width="460" height="402">
+    <div class="porta"><a class="volta" href="https://irving.com.br">&#8249; irving.com.br</a></div>
   </div>
-  <div class="fig" id="fig"></div>
 </header>
+<div class="salao">
+  <div class="folhas">
+    <aside class="lista" aria-labelledby="t-fregueses">
+      <img class="pousado" src="arte/tico.webp?v=4" alt="" width="420" height="346">
+      <div class="quadro">
+        <h2 id="t-fregueses">Fregueses da casa</h2>
+        <span class="giz-sub">quem mais aparece no balcão</span>
+        <ul id="lista"></ul>
+        <p class="aviso-casa">Proibido fiado.<br>Exceto alpiste.</p>
+      </div>
+    </aside>
+    <main id="diario">
+      <div id="dias" aria-live="polite"></div>
+      <nav class="paginas" id="folio" aria-label="Páginas do caderno"></nav>
+    </main>
+  </div>
 
-<style>
-.livro{padding:clamp(20px,4vw,56px) max(3vw,10px) clamp(40px,6vw,80px)}
-.pagina{max-width:1180px;margin:0 auto;background:var(--papel);position:relative;padding:clamp(28px,5vw,72px) clamp(18px,6vw,88px) clamp(36px,5vw,64px);box-shadow:0 30px 60px -20px #000c,0 0 0 1px #00000040;background-image:
- radial-gradient(ellipse at 50% 0,#fffaf0 0,transparent 70%),
- radial-gradient(#7a6a5212 1px,transparent 1.2px),
- linear-gradient(90deg,#0000000f,transparent 4%,transparent 96%,#0000000c);background-size:auto,4px 4px,auto}
-.cabeca{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--sepia);border-bottom:1px solid var(--fio);padding-bottom:10px;margin-bottom:clamp(30px,4vw,48px)}
-.sec{margin-top:clamp(56px,7vw,96px);position:relative}
-.sec:first-of-type{margin-top:0}
-.titulo{text-align:center;margin-bottom:clamp(26px,3vw,40px)}
-.titulo .n{font-size:15px;color:var(--ferrugem)}
-.titulo h2{font:italic 500 clamp(34px,4.6vw,54px)/1.05 "Cormorant Garamond",serif;margin:6px 0 10px;letter-spacing:-.01em}
-.titulo .orn{color:var(--sepia);margin:0 auto;max-width:220px}
-.titulo .orn::before,.titulo .orn::after{background:linear-gradient(90deg,transparent,var(--sepia),transparent)}
-.intro{max-width:62ch;margin:0 auto 34px;font-size:19px;text-align:justify;hyphens:auto}
-.intro::first-letter{float:left;font:600 4.1em/.78 "Cormorant Garamond",serif;margin:.06em .1em 0 0;color:var(--ferrugem)}
-</style>
-<main class="livro">
-<article class="pagina">
-  <img class="ave borda" src="aves/sabia.webp" alt="">
-  <div class="cabeca sc"><span>Observando Pássaros</span><span>Caderno de campo</span></div>
-
-<style>
-.dia{margin-top:clamp(40px,5vw,64px)}
-.dia:first-child{margin-top:0}
-.dia header{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}
-.dia header h3{margin:0;font:italic 500 clamp(26px,3vw,34px)/1.1 "Cormorant Garamond",serif;white-space:nowrap}
-.dia header i{flex:1;height:1px;background:var(--fio);align-self:center}
-.dia header span{color:var(--sepia);font-size:15px;white-space:nowrap}
-.mural{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3vw,40px) clamp(18px,2.4vw,32px)}
-.copia{margin:0}
-.foto{position:relative;display:block;width:100%;border:0;cursor:zoom-in;font:inherit;padding:6.5% 6.5% 24%;background:linear-gradient(170deg,#fff 0%,#fffffd 60%,#fbfaf6 100%);box-shadow:0 0 0 1px #6b5a3e2e,0 1px 1px #0000001f,0 5px 8px -3px #00000038,0 20px 18px -14px #00000066,8px 14px 18px -12px #00000030;transition:transform .35s ease,box-shadow .35s}
-.foto::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#00000005 .6px,transparent .8px) 0 0/3px 3px,linear-gradient(115deg,#ffffff00 40%,#ffffff70 50%,#ffffff00 60%);mix-blend-mode:normal;opacity:.7}
-.foto:focus-visible{outline:2px solid var(--ferrugem);outline-offset:4px}
-.copia{position:relative;z-index:0}
-.copia:nth-child(4n+1) .foto{transform:rotate(-2.2deg)}
-.copia:nth-child(4n+2) .foto{transform:rotate(1.4deg)}
-.copia:nth-child(4n+3) .foto{transform:rotate(-.6deg)}
-.copia:nth-child(4n) .foto{transform:rotate(2.6deg)}
-.copia:hover .foto{transform:rotate(0) translateY(-5px) scale(1.02);box-shadow:0 0 0 .5px #00000014,0 2px 2px #0000001f,0 10px 14px -4px #00000038,0 30px 26px -18px #00000066,10px 20px 24px -14px #00000030}
-.foto .im{display:block;aspect-ratio:1;position:relative;overflow:hidden;background:#2a2d26;background-image:radial-gradient(ellipse at 50% 40%,#8f9a7c 0,#6c7860 55%,#3f463a 100%);box-shadow:inset 0 0 0 1px #00000033,inset 0 2px 4px #00000055}
-.foto .im::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff1f,transparent 40%)}
-.foto .im img,.lupa .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lupa .im{position:relative;overflow:hidden}
-.foto .im span{position:absolute;inset:0;display:grid;place-items:center;font:italic 15px "EB Garamond",serif;color:#ffffff99}
-.copia figcaption{padding:16px 2px 0;font-size:16px;line-height:1.4}
-.copia figcaption .q{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:3px}
-.copia figcaption b{font-weight:500;font-variant:small-caps;letter-spacing:.04em;font-size:17px}
-.copia figcaption time{color:var(--ferrugem);font-style:italic;white-space:nowrap;font-variant-numeric:lining-nums}
-.copia figcaption em{color:var(--sepia)}
-.folio{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:clamp(90px,9vw,120px);padding-top:22px;border-top:1px solid var(--fio)}
-.folio button{font:inherit;color:var(--tinta);background:none;border:1px solid transparent;min-width:44px;min-height:44px;padding:4px 12px;cursor:pointer;border-radius:2px}
-.folio button:hover:not(:disabled){border-color:var(--fio)}
-.folio button:focus-visible{outline:2px solid var(--ferrugem);outline-offset:2px}
-.folio button[aria-current=page]{font:italic 600 22px "Cormorant Garamond",serif;color:var(--ferrugem)}
-.folio button:disabled{opacity:.35;cursor:default}
-.folio .seta{font-style:italic}
-.pagina>.borda{width:clamp(110px,11vw,150px);left:7%;top:0;transform:translateY(-91%)}
-.pe{position:relative}.pousa{width:clamp(90px,8vw,118px);right:5%;top:0;transform:translateY(-90%) scaleX(-1)}
-@media(max-width:600px){.pagina>.borda{width:92px;left:5%}.pousa{width:76px;right:2%}}
-.diario-ave{width:clamp(130px,14vw,190px);right:2%;top:-40px;transform:scaleX(-1)}
-@media(max-width:900px){.mural{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.mural{grid-template-columns:repeat(2,minmax(0,1fr))}.copia figcaption{font-size:15px}.copia figcaption .q{flex-direction:column;gap:0}.dia header{flex-wrap:wrap;gap:4px 12px}.dia header i{display:none}.pagina>.borda{width:clamp(110px,11vw,150px);left:7%;top:0;transform:translateY(-91%)}
-.pe{position:relative}.pousa{width:clamp(90px,8vw,118px);right:5%;top:0;transform:translateY(-90%) scaleX(-1)}
-@media(max-width:600px){.pagina>.borda{width:92px;left:5%}.pousa{width:76px;right:2%}}
-.diario-ave{width:96px;top:-78px;right:-8px}}
-</style>
-  <section class="sec" id="diario">
-    <img class="ave diario-ave" src="aves/voando.webp" alt="">
-    <div class="titulo"><div class="n sc">Primeira parte</div><h2>Diário de visitas</h2><div class="orn">✦</div></div>
-    <div id="dias"></div>
-    <div class="pe"><img class="ave pousa" src="aves/canario.webp" alt=""><nav class="folio" id="folio" aria-label="Páginas do diário"></nav></div>
-  </section>
-
-<style>
-.indice{columns:2 340px;column-gap:64px;max-width:980px;margin:0 auto}
-.esp{break-inside:avoid;display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--fio)}
-.esp .pl{color:var(--ferrugem);font:italic 500 18px "Cormorant Garamond",serif}
-.esp h3{margin:0;font:500 20px/1.2 "EB Garamond",serif;font-variant:small-caps;letter-spacing:.04em}
-.esp em{display:block;color:var(--sepia);font-size:16px}
-.esp .v{text-align:right;font:italic 500 28px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums}
-.esp .v small{display:block;font:14px "EB Garamond",serif;color:var(--sepia);font-style:normal;white-space:nowrap}
-.indice-ave{width:clamp(130px,14vw,190px);left:-1%;top:-10px}
-@media(max-width:760px){.indice-ave{width:92px;top:-6px;left:-10px}.cabeca span+span{display:none}}
-</style>
-  <section class="sec">
-    <img class="ave indice-ave" src="aves/rolinha.webp" alt="">
-    <div class="titulo"><div class="n sc">Segunda parte</div><h2>Das espécies observadas</h2><div class="orn">✦</div></div>
-    <p class="intro" id="intro"></p>
-    <div class="indice" id="indice"></div>
-  </section>
-
-<style>
-.graf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);max-width:1000px;margin:0 auto}
-.graf h3{margin:0;font:italic 500 26px/1.15 "Cormorant Garamond",serif}
-.graf p{margin:2px 0 20px;color:var(--sepia);font-size:16px}
-.horas{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:200px;border-bottom:1px solid var(--tinta)}
-.horas div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.horas i{width:100%;background:repeating-linear-gradient(135deg,var(--tinta) 0 1px,transparent 1px 4px);border:1px solid var(--tinta);border-bottom:0}
-.horas .pico i{background:repeating-linear-gradient(135deg,var(--ferrugem) 0 1.5px,transparent 1.5px 4px);border-color:var(--ferrugem)}
-.horas b{font-weight:400;font-size:15px;margin-bottom:4px;font-variant-numeric:lining-nums}
-.eixo{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;font-size:14px;color:var(--sepia);text-align:center;margin-top:6px;font-variant-numeric:lining-nums}
-.ldias div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 1.6em;gap:10px;align-items:center;font-size:16px;padding:3px 0}
-.ldias span{color:var(--sepia);white-space:nowrap}
-.ldias i{height:10px;background:repeating-linear-gradient(135deg,var(--tinta) 0 1px,transparent 1px 4px);border:1px solid var(--tinta)}
-.ldias .hj i{background:repeating-linear-gradient(135deg,var(--ferrugem) 0 1.5px,transparent 1.5px 4px);border-color:var(--ferrugem)}
-.ldias b{font-weight:400;text-align:right;font-variant-numeric:lining-nums}
-.nota{max-width:62ch;margin:0 auto 36px;text-align:center;font-style:italic;font-size:19px}
-@media(max-width:760px){.graf{grid-template-columns:minmax(0,1fr)}.horas,.eixo{gap:3px}.eixo{font-size:12px}.horas b{font-size:13px}}
-.colofao{text-align:center;margin-top:clamp(56px,7vw,90px);color:var(--sepia);font-size:15px}
-.colofao .orn{color:var(--sepia);max-width:160px}
-.colofao .orn::before,.colofao .orn::after{background:linear-gradient(90deg,transparent,var(--sepia),transparent)}
-.colofao a{color:var(--tinta)}
-.prev{margin:18px auto 0;max-width:60ch;font-size:14px;text-align:center;color:var(--sepia)}
-</style>
-  <section class="sec">
-    <div class="titulo"><div class="n sc">Apêndice</div><h2>Dos horários</h2><div class="orn">✦</div></div>
-    <p class="nota" id="nota"></p>
-    <div class="graf">
-      <div><h3>Por hora do dia</h3><p>Todas as visitas somadas, das 5 às 18 horas.</p><div class="horas" id="horas"></div><div class="eixo" id="eixo"></div></div>
-      <div><h3>Por dia</h3><p>Visitas em cada dia de observação.</p><div class="ldias" id="ldias"></div></div>
+  <section class="balcao" aria-labelledby="t-mov">
+    <div class="quadro">
+      <h2 id="t-mov">Movimento do balcão</h2>
+      <p class="giz-sub" id="nota"></p>
+      <div class="graf">
+        <div><h3>Por hora do dia</h3><p>Todas as visitas somadas, das 5 às 18 horas.</p><div class="horas" id="horas"></div><div class="eixo" id="eixo"></div></div>
+        <div><h3>Por dia</h3><p>Visitas em cada dia de observação.</p><div class="ldias" id="ldias"></div></div>
+      </div>
     </div>
   </section>
-
-  <div class="colofao">
-    <div class="orn">✦</div>
-    <p>Fotografias feitas pela câmera do muro de casa, identificadas e legendadas por inteligência artificial, atualizadas uma vez por dia.<br>Ilustrações no estilo das pranchas naturalistas do século XIX. <a href="https://irving.com.br">irving.com.br</a></p>
+</div>
+<footer class="rodape">
+  <div class="rodape-dentro">
+    <p class="assinatura">Boteco do Canário: aceitamos alpiste, painço e quirera.<br>Gato não entra.<small>Fotos da câmera do muro de casa, identificadas e legendadas por IA, atualizadas uma vez por dia</small></p>
+    <img class="engradados" src="arte/engradados.webp?v=4" alt="" width="354" height="700">
+    <img class="mesa" src="arte/mesa.webp?v=4" alt="" width="900" height="589">
+    <img class="rolinha" src="arte/rolinha.webp?v=4" alt="" width="480" height="248">
+    <img class="sabia" src="arte/sabia.webp?v=4" alt="" width="520" height="352">
   </div>
-</article>
-</main>
+</footer>
 
-<style>
-.lupa{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);background:#0e1c14ee;backdrop-filter:blur(3px)}
-.lupa.on{display:flex}
-.lupa .prancha{background:var(--papel);width:min(700px,100%,calc(100vh - 120px));max-height:100%;overflow:auto;padding:clamp(14px,2.5vw,26px);box-shadow:0 30px 80px #000c;display:grid;gap:16px}
-.lupa .im{aspect-ratio:1;width:100%;margin:0 auto;outline:1px solid #76664e66;outline-offset:5px;background:#d9d2bf;background-image:repeating-linear-gradient(135deg,#0000 0 6px,#7a6a5214 6px 7px),linear-gradient(160deg,#e2dbc8,#c9bfa6);display:grid;place-items:center;font-style:italic;color:#7a6a52aa}
-.lupa .leg{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
-.lupa h3{margin:0;font:500 24px/1.2 "EB Garamond",serif;font-variant:small-caps;letter-spacing:.04em}
-.lupa .qd{color:var(--ferrugem);font-style:italic;white-space:nowrap;font-variant-numeric:lining-nums}
-.lupa p{margin:0;color:var(--sepia);font-style:italic;font-size:19px}
-.lupa .sci{color:var(--sepia);font-style:italic;font-size:16px}
-.lupa button{position:absolute;background:none;border:1px solid #c8a45c66;color:var(--ouro2);width:48px;height:48px;border-radius:50%;font:26px/1 "Cormorant Garamond",serif;cursor:pointer}
-.lupa button:hover{border-color:var(--ouro)}
-.lupa button:focus-visible{outline:2px solid var(--ouro);outline-offset:2px}
-.lupa .fecha{top:16px;right:16px}
-.lupa .ant{left:16px;top:50%;transform:translateY(-50%)}
-.lupa .prox{right:16px;top:50%;transform:translateY(-50%)}
-@media(max-width:700px){.lupa .ant,.lupa .prox{top:auto;bottom:14px;transform:none}.lupa{padding-bottom:76px}}
-</style>
-<div class="lupa" id="lupa" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-  <button class="fecha" id="lFecha" aria-label="Fechar">×</button>
-  <button class="ant" id="lAnt" aria-label="Foto anterior">‹</button>
-  <div class="prancha"><div class="im" id="lIm"></div><div><div class="leg"><h3 id="lNome"></h3><span class="qd" id="lQd"></span></div><div class="sci" id="lSci"></div></div><p id="lFrase"></p></div>
-  <button class="prox" id="lProx" aria-label="Próxima foto">›</button>
+<div class="mesa-foto" id="mesa" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <div class="palco" id="palco">
+    <button class="vira antes" id="lAnt" aria-label="Visita mais nova">&#8249;</button>
+    <img id="grande" alt="" draggable="false">
+    <button class="vira depois" id="lProx" aria-label="Visita mais antiga">&#8250;</button>
+  </div>
+  <div class="ficha">
+    <div>
+      <h3 id="lNome"></h3>
+      <div class="quando"><span id="lQd"></span> <i class="sci" id="lSci"></i></div>
+      <div class="dito" id="lFrase"></div>
+    </div>
+    <div class="botoes"><button class="botao" id="lFecha">Fechar</button></div>
+  </div>
 </div>
 <script>
 {
-
-
 const NOMES={"canario-da-terra":"canário-da-terra","sabia-laranjeira":"sabiá-laranjeira","corruira":"corruíra","sanhaco":"sanhaço-cinzento","passarinho":"passarinho sem nome"};
 const ACENTO={canario:"canário",sabia:"sabiá",corruira:"corruíra",sanhaco:"sanhaço",nao:"não",cafe:"café",manha:"manhã",cardapio:"cardápio",almoco:"almoço",esta:"está",proximo:"próximo",grao:"grão",ja:"já",so:"só",tecnica:"técnica",da:"dá"};
-const acentua=t=>{let s=t.replace(/\b(canario|sabia|corruira|sanhaco|nao|cafe|manha|cardapio|almoco|esta|proximo|grao|ja|so|tecnica)\b/g,m=>ACENTO[m]).replace(/\bda uma\b/g,"dá uma");s=s.charAt(0).toUpperCase()+s.slice(1);return /[.!?]$/.test(s)?s:s+"."};
-const iniciar=D=>{
-const VIS=(D.visitas||[]).filter(v=>v&&v.ts).sort((a,b)=>b.ts-a.ts).map(v=>({ts:+v.ts,b:NOMES[v.b]||String(v.b||"passarinho"),q:+v.q||1,f:acentua(String(v.f||"")),foto:typeof v.foto==="string"&&/^fotos\/[0-9]+\.(jpg|webp)$/.test(v.foto)?v.foto:null}));
-if(!VIS.length){document.getElementById("dias").innerHTML='<p class="intro" style="text-align:center">Nenhuma visita registrada ainda.</p>';return}
-
-const ESP={"sabiá-laranjeira":"Turdus rufiventris","canário-da-terra":"Sicalis flaveola","corruíra":"Troglodytes aedon","tico-tico":"Zonotrichia capensis","bem-te-vi-rajado":"Myiodynastes maculatus","bem-te-vi":"Pitangus sulphuratus","rolinha":"Columbina talpacoti","sanhaço-cinzento":"Thraupis sayaca","urubu":"Coragyps atratus","passarinho sem nome":"Espécie não identificada"};
-const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
+const acentua=t=>{let s=t.replace(/\b(canario|sabia|corruira|sanhaco|nao|cafe|manha|cardapio|almoco|esta|proximo|grao|ja|so|tecnica)\b/g,m=>ACENTO[m]).replace(/\bda uma\b/g,"dá uma");s=s.charAt(0).toUpperCase()+s.slice(1);return !s||/[.!?]$/.test(s)?s:s+"."};
+const ESP={"sabiá-laranjeira":"Turdus rufiventris","canário-da-terra":"Sicalis flaveola","corruíra":"Troglodytes aedon","tico-tico":"Zonotrichia capensis","bem-te-vi-rajado":"Myiodynastes maculatus","bem-te-vi":"Pitangus sulphuratus","rolinha":"Columbina talpacoti","sanhaço-cinzento":"Thraupis sayaca","urubu":"Coragyps atratus","pardal":"Passer domesticus","passarinho sem nome":"Espécie não identificada"};
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"];
+const MOLDURAS=["azul2","azul3","azul4","azul5","azul6","azul"];
+const POUSOS=["canario","bemtevi","beijaflor","sanhaco"];
+const ENFEITES=["cardapio","fiado","plaqueta"];
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tz={timeZone:"America/Sao_Paulo"};
 const F=(ts,o)=>new Intl.DateTimeFormat("pt-BR",Object.assign({},tz,o)).format(new Date(ts*1000));
-const hora=ts=>F(ts,{hour:"2-digit",minute:"2-digit"}).replace(":","h");
+const hora=ts=>F(ts,{hour:"2-digit",minute:"2-digit"});
 const chave=ts=>F(ts,{year:"numeric",month:"2-digit",day:"2-digit"});
-const H=ts=>+F(ts,{hour:"numeric",hour12:false});
+const H=ts=>+F(ts,{hour:"numeric",hour12:false})%24;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const hash=t=>{t=String(t);let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%100003;return h};
+const giro=t=>((hash(t)%17)-8)/10;
+
+const iniciar=D=>{
+const VIS=(D.visitas||[]).filter(v=>v&&v.ts).sort((a,b)=>b.ts-a.ts).map(v=>({id:String(v.id||Math.floor(v.ts)),ts:+v.ts,b:NOMES[v.b]||String(v.b||"passarinho sem nome"),q:+v.q||1,f:acentua(String(v.f||"")),foto:typeof v.foto==="string"&&/^fotos\/[0-9]+\.(jpg|webp)$/.test(v.foto)?v.foto:null}));
+if(!VIS.length){$("dias").innerHTML='<p class="vazio"><b>Boteco vazio.</b>Nenhuma visita registrada ainda.</p>';$("resumo").innerHTML="<p>Ainda sem fregueses.</p>";return}
 
 const total=VIS.length,ult=VIS[0].ts,prim=VIS[VIS.length-1].ts;
 const cont={},primeira={};VIS.forEach(v=>{cont[v.b]=(cont[v.b]||0)+1;primeira[v.b]=Math.min(primeira[v.b]||Infinity,v.ts)});
 const lista=Object.keys(cont).sort((a,b)=>(a==="passarinho sem nome")-(b==="passarinho sem nome")||cont[b]-cont[a]);
 const nEsp=lista.filter(n=>n!=="passarinho sem nome").length;
+const dm=d=>F(d,{day:"2-digit",month:"2-digit"});
 
-document.getElementById("ano").textContent="MMXXVI";
-document.getElementById("fig").innerHTML=`<div><b>${total}</b><span class="sc">visitas registradas</span></div><div><b>${nEsp}</b><span class="sc">espécies</span></div>`;
+$("resumo").setAttribute("aria-label",`Registro dos pássaros de casa: ${total} visitas de ${nEsp} espécies desde ${dm(prim)}`);
+$("resumo").innerHTML=`<b>Registro dos pássaros de casa</b><span>${total} visitas · ${nEsp} espécies</span><span>Desde ${dm(prim)} · até ${dm(ult)}</span><span>Atualizado todo dia</span>`;
 
-document.getElementById("intro").textContent=`Desde ${F(prim,{day:"numeric",month:"long"})}, uma câmera vigia o comedouro sobre o muro de casa e cada visitante que pousa entra para este caderno.  A espécie é reconhecida e uma legenda é escrita na hora, nem sempre com a seriedade de um naturalista. Até ${F(ult,{day:"numeric",month:"long"})} foram ${total} visitas de ${nEsp} espécies, listadas abaixo na ordem de quem mais apareceu.`;
-
-document.getElementById("indice").innerHTML=lista.map((n,i)=>`<div class="esp"><span class="pl">${n==="passarinho sem nome"?"·":ROM[i]}</span><div><h3>${esc(cap(n))}</h3><em>${esc(ESP[n]||"")}</em></div><div class="v">${cont[n]}<small>desde ${F(primeira[n],{day:"numeric",month:"short"}).replace(".","")}</small></div></div>`).join("");
+$("lista").innerHTML=lista.map((n,i)=>`<li class="linha"><span class="marca">${n==="passarinho sem nome"?"·":ROM[i]||""}</span><span class="nome">${esc(n)}</span><span class="conta">${cont[n]}</span><span class="nota"><i>${esc(ESP[n]||"")}</i>${ESP[n]?" · ":""}desde ${F(primeira[n],{day:"numeric",month:"short"}).replace(".","")}</span></li>`).join("");
 
 const dias=[];VIS.forEach(v=>{const k=chave(v.ts);let d=dias.find(x=>x.k===k);if(!d){d={k,ts:v.ts,vs:[]};dias.push(d)}d.vs.push(v)});
+const hoje=chave(Date.now()/1000),ontem=chave(Date.now()/1000-86400);
 const POR=4,nPag=Math.ceil(dias.length/POR);let pag=0;
-const copia=v=>`<figure class="copia"><button class="foto" data-i="${VIS.indexOf(v)}" aria-label="Ampliar foto: ${esc(cap(v.b))}, ${hora(v.ts)}"><span class="im">${v.foto?`<img src="${v.foto}" alt="" loading="lazy" decoding="async">`:"<span>fotografia</span>"}</span></button><figcaption><div class="q"><b>${esc(cap(v.b))}${v.q>1?` (${v.q})`:""}</b><time>${hora(v.ts)}</time></div><em>${esc(v.f)}</em></figcaption></figure>`;
+
+const cartao=(v,destaque,pouso)=>{
+  const tipo=destaque?"azul":MOLDURAS[hash(v.id)%MOLDURAS.length];
+  const g=destaque?giro(v.id)/2:giro(v.id);
+  const nome=cap(v.b)+(v.q>1?` (${v.q})`:"");
+  const pos=pouso?`<img class="visita ${destaque?"":pouso==="beijaflor"?"beija":"pousa"}" src="arte/${pouso}.webp?v=4" alt="" loading="lazy">`:"";
+  return `<button class="foto m ${tipo}${destaque?" destaque":""}" data-i="${VIS.indexOf(v)}" data-giro="${g}deg" style="--giro:${g}deg" aria-label="${esc(nome)}, ${hora(v.ts)}. Ampliar a foto"><span class="moldura"><span class="paspatur"><span class="janela">${v.foto?`<img src="${v.foto}" alt="" loading="lazy" decoding="async">`:'<span class="semfoto">sem foto</span>'}${destaque?'<span class="faixa">Freguês da vez</span>':""}</span><span class="legenda"><span class="quem">${esc(nome)}</span><span class="hora">${hora(v.ts)}</span></span><span class="frase">${esc(v.f)}</span></span><span class="brilho"></span></span>${pos}</button>`;
+};
+const enfeite=n=>`<div class="enfeite ${n}" aria-hidden="true"><img src="arte/${n}.webp?v=4" alt="" loading="lazy"></div>`;
 const mostra=(p,rola)=>{
   pag=Math.max(0,Math.min(nPag-1,p));
-  document.getElementById("dias").innerHTML=dias.slice(pag*POR,pag*POR+POR).map(d=>`<div class="dia"><header><h3>${esc(cap(F(d.ts,{weekday:"long",day:"numeric",month:"long"})))}</h3><i></i><span>${d.vs.length} ${d.vs.length>1?"registros":"registro"}</span></header><div class="mural">${d.vs.map(copia).join("")}</div></div>`).join("");
-  const b=[`<button class="seta" data-p="${pag-1}" ${pag===0?"disabled":""}>‹ anterior</button>`];
-  for(let i=0;i<nPag;i++)b.push(`<button data-p="${i}" ${i===pag?'aria-current="page"':""} aria-label="Página ${i+1}">${ROM[i]}</button>`);
-  b.push(`<button class="seta" data-p="${pag+1}" ${pag===nPag-1?"disabled":""}>próxima ›</button>`);
-  document.getElementById("folio").innerHTML=b.join("");
-  if(rola)document.getElementById("diario").scrollIntoView({behavior:"smooth",block:"start"});
+  $("dias").innerHTML=dias.slice(pag*POR,pag*POR+POR).map((d,i)=>{
+    const dd=cap(F(d.ts,{weekday:"long",day:"numeric",month:"long"}));
+    const rot=d.k===hoje?'<span class="hoje">Hoje,</span> ':d.k===ontem?'<span class="hoje">Ontem,</span> ':"";
+    let m="";d.vs.forEach((v,k)=>{const dest=i===0&&k===0;m+=cartao(v,dest,dest?"rolinha":k===1?POUSOS[(pag*POR+i)%POUSOS.length]:"");if(k===Math.min(2,d.vs.length-1)&&d.vs.length>=3)m+=enfeite(ENFEITES[(pag*POR+i)%ENFEITES.length])});
+    return `<section class="dia"><h2>${rot}${esc(rot?dd.charAt(0).toLowerCase()+dd.slice(1):dd)} <small>${d.vs.length} ${d.vs.length>1?"visitas":"visita"}</small></h2><div class="mural">${m}</div></section>`}).join("");
+  const b=[`<button class="botao seta" data-p="${pag-1}" ${pag===0?"disabled":""}>&#8249; Mais novas</button>`];
+  for(let i=0;i<nPag;i++)b.push(`<button class="botao${i===pag?" marcado":""}" data-p="${i}" ${i===pag?'aria-current="page"':""} aria-label="Página ${i+1}">${ROM[i]||i+1}</button>`);
+  b.push(`<button class="botao seta" data-p="${pag+1}" ${pag===nPag-1?"disabled":""}>Mais antigas &#8250;</button>`);
+  $("folio").innerHTML=nPag>1?b.join(""):"";
+  $("dias").querySelectorAll(".foto").forEach(inclinar);
+  if(rola)$("diario").scrollIntoView({behavior:"smooth",block:"start"});
 };
-document.getElementById("folio").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)mostra(+b.dataset.p,true)});
+const inclinar=b=>{
+  b.addEventListener("pointermove",ev=>{if(ev.pointerType!=="mouse")return;const r=b.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;b.style.setProperty("--ry",(x*14).toFixed(2)+"deg");b.style.setProperty("--rx",(-y*12).toFixed(2)+"deg");b.style.setProperty("--bx",(70-x*90).toFixed(0)+"%");b.style.setProperty("--giro","0deg")});
+  b.addEventListener("pointerleave",()=>{b.style.setProperty("--rx","0deg");b.style.setProperty("--ry","0deg");b.style.removeProperty("--bx");b.style.setProperty("--giro",b.dataset.giro)});
+};
+$("folio").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.disabled)mostra(+b.dataset.p,true)});
 mostra(0,false);
-const lupa=document.getElementById("lupa");let atual=0,volta=null;
-const abre=i=>{const pg=dias.slice(pag*POR,pag*POR+POR).flatMap(d=>d.vs);const k=Math.max(0,Math.min(VIS.length-1,i));atual=k;const v=VIS[k];
-  document.getElementById("lNome").textContent=cap(v.b)+(v.q>1?` (${v.q})`:"");
-  document.getElementById("lQd").textContent=F(v.ts,{day:"numeric",month:"long"})+", "+hora(v.ts);
-  document.getElementById("lSci").textContent=ESP[v.b]||"";
-  document.getElementById("lFrase").textContent=v.f;
-  const li=document.getElementById("lIm");li.textContent="";if(v.foto){const im=new Image();im.src=v.foto;im.alt=cap(v.b);li.appendChild(im)}else li.textContent="fotografia";
-  document.getElementById("lAnt").disabled=k===0;document.getElementById("lProx").disabled=k===VIS.length-1;
-  if(!lupa.classList.contains("on")){volta=document.activeElement;lupa.classList.add("on");document.body.style.overflow="hidden";document.getElementById("lFecha").focus()}};
-const fecha=()=>{lupa.classList.remove("on");document.body.style.overflow="";if(volta)volta.focus()};
-document.getElementById("dias").addEventListener("click",e=>{const b=e.target.closest(".foto");if(b)abre(+b.dataset.i)});
-document.getElementById("lFecha").addEventListener("click",fecha);
-document.getElementById("lAnt").addEventListener("click",()=>abre(atual-1));
-document.getElementById("lProx").addEventListener("click",()=>abre(atual+1));
-lupa.addEventListener("click",e=>{if(e.target===lupa)fecha()});
-document.addEventListener("keydown",e=>{if(!lupa.classList.contains("on"))return;if(e.key==="Escape")fecha();if(e.key==="ArrowLeft")abre(atual-1);if(e.key==="ArrowRight")abre(atual+1)});
+
+const mesa=$("mesa");let atual=0,volta=null;
+const abre=i=>{const k=Math.max(0,Math.min(VIS.length-1,i));atual=k;const v=VIS[k];
+  $("lNome").textContent=cap(v.b)+(v.q>1?` (${v.q})`:"");
+  $("lQd").textContent=cap(F(v.ts,{weekday:"long",day:"numeric",month:"long"}))+", às "+hora(v.ts)+".";
+  $("lSci").textContent=ESP[v.b]||"";
+  $("lFrase").textContent=v.f;
+  const g=$("grande");if(v.foto){g.src=v.foto;g.alt=cap(v.b);g.hidden=false}else{g.removeAttribute("src");g.hidden=true}
+  $("lAnt").disabled=k===0;$("lProx").disabled=k===VIS.length-1;
+  if(mesa.hidden){volta=document.activeElement;mesa.hidden=false;document.body.style.overflow="hidden";$("lFecha").focus()}};
+const fecha=()=>{mesa.hidden=true;document.body.style.overflow="";if(volta)volta.focus()};
+$("dias").addEventListener("click",e=>{const b=e.target.closest(".foto");if(b)abre(+b.dataset.i)});
+$("lFecha").addEventListener("click",fecha);
+$("lAnt").addEventListener("click",()=>abre(atual-1));
+$("lProx").addEventListener("click",()=>abre(atual+1));
+$("palco").addEventListener("click",e=>{if(e.target===$("palco"))fecha()});
+document.addEventListener("keydown",e=>{if(mesa.hidden)return;if(e.key==="Escape")fecha();if(e.key==="ArrowLeft")abre(atual-1);if(e.key==="ArrowRight")abre(atual+1)});
 
 const hs=new Array(24).fill(0);VIS.forEach(v=>hs[H(v.ts)]++);
-const faixa=hs.slice(5,19),hm=Math.max(...faixa);
-document.getElementById("horas").innerHTML=faixa.map(n=>`<div class="${n===hm?"pico":""}">${n?`<b>${n}</b>`:""}<i style="height:${n?Math.max(n/hm*85,2):0}%"></i></div>`).join("");
-document.getElementById("eixo").innerHTML=faixa.map((_,i)=>`<span>${i+5}</span>`).join("");
+const faixa=hs.slice(5,19),hm=Math.max(1,...faixa);
+$("horas").innerHTML=faixa.map(n=>`<div class="${n===hm?"pico":""}">${n?`<b>${n}</b>`:""}<i style="height:${n?Math.max(n/hm*85,2):0}%"></i></div>`).join("");
+$("eixo").innerHTML=faixa.map((_,i)=>`<span>${i+5}</span>`).join("");
 const cedo=hs.slice(5,8).reduce((a,b)=>a+b,0);
-document.getElementById("nota").textContent=`Madrugadores, quase todos: ${Math.round(cedo/total*100)}% das visitas acontecem entre as 5 e as 8 horas, assim que clareia. Depois das 18 horas, ninguém aparece.`;
-const dm=Math.max(...dias.map(d=>d.vs.length));
-document.getElementById("ldias").innerHTML=dias.map((d,i)=>`<div class="${i===0?"hj":""}"><span>${F(d.ts,{day:"numeric",month:"short"}).replace(".","")}</span><i style="width:${(d.vs.length/dm*100).toFixed(1)}%"></i><b>${d.vs.length}</b></div>`).join("");
+const pico=faixa.indexOf(hm)+5;
+$("nota").textContent=`O horário mais cheio é das ${pico} às ${pico+1} horas. ${Math.round(cedo/total*100)}% dos fregueses chegam entre as 5 e as 8, assim que clareia. Depois das 19, boteco fechado.`;
+const dmax=Math.max(...dias.map(d=>d.vs.length));
+$("ldias").innerHTML=dias.map((d,i)=>`<div class="${i===0?"hj":""}"><span>${F(d.ts,{day:"numeric",month:"short"}).replace(".","")}</span><i style="width:${(d.vs.length/dmax*100).toFixed(1)}%"></i><b>${d.vs.length}</b></div>`).join("");
 };
-fetch("dados.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(iniciar).catch(()=>{document.getElementById("dias").innerHTML='<p class="intro" style="text-align:center">Não consegui carregar as visitas agora. Tente de novo daqui a pouco.</p>'});
+fetch("dados.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(iniciar).catch(()=>{$("dias").innerHTML='<p class="vazio"><b>O garçom sumiu.</b>Não consegui carregar as visitas agora. Tente de novo daqui a pouco.</p>'});
 }
 </script>
 </body>

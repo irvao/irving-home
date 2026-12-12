@@ -1,0 +1,4 @@
+Alegreya (Huerta Tipografica) e Caveat (Pablo Impallari): SIL Open Font License 1.1.
+Arquivos do pacote @fontsource (subconjunto latin), servidos pelo proprio programa para a pagina nao depender da internet.
+Oswald (Vernon Adams e outros) e Alfa Slab One (JM Sole): SIL Open Font License 1.1. Entraram em 12/12/2026 com o visual Boteco do Canario.
+Permanent Marker (Font Diner): Apache License 2.0. Entrou em 12/12/2026 com o visual Boteco do Canario.
