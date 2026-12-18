@@ -357,6 +357,40 @@ img{max-width:100%}
   .balcao h2{font-size:30px}
   .paginas .botao{padding:8px 11px 7px}
 }
+
+/* ---------- boletim de ocorrencia: o ataque do macaco-prego (18/12/2026) ---------- */
+.ocorrencia{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.3fr);gap:34px 40px;align-items:start;margin:0 0 70px}
+.oc-cartaz{margin:0;transform:rotate(-2deg);padding:10px;background:#fff;box-shadow:0 1px 0 #0001,0 18px 26px -12px #000a}
+.oc-cartaz img{display:block;width:100%;height:auto}
+.oc-papel{position:relative;padding:30px 30px 24px;background:var(--papel);box-shadow:0 1px 0 #0001,0 16px 24px -12px #0008;transform:rotate(.6deg)}
+.oc-papel::before,.oc-papel::after{content:"";position:absolute;top:-11px;width:70px;height:24px;background:#efe2b3d9;box-shadow:0 1px 2px #0002}
+.oc-papel::before{left:-12px;transform:rotate(-24deg)}.oc-papel::after{right:-12px;transform:rotate(22deg)}
+.oc-carimbo{position:absolute;right:16px;top:-22px;padding:4px 14px 3px;border:4px double var(--toldo);border-radius:6px;font-family:var(--titulo);font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--toldo);background:#fbf7eccc;transform:rotate(7deg);box-shadow:0 4px 8px -4px #0005}
+.oc-num{margin:0 0 4px;font-family:var(--letreiro);font-weight:500;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-fraca)}
+.oc-papel h2{margin:0 0 12px;font-family:var(--titulo);font-weight:400;font-size:30px;line-height:1.08;color:var(--cobalto-fundo)}
+.oc-papel p{margin:0 0 12px}
+.oc-tempo{list-style:none;margin:6px 0 14px;padding:0;border-left:3px solid var(--toldo)}
+.oc-tempo li{position:relative;padding:3px 0 5px 16px;line-height:1.3}
+.oc-tempo li::before{content:"";position:absolute;left:-7.5px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--toldo);box-shadow:0 0 0 3px var(--papel)}
+.oc-tempo b{font-family:var(--letreiro);font-weight:700;color:var(--toldo-fundo);margin-right:6px}
+.oc-fim{font-family:var(--pincel);font-size:21px;line-height:1.2;color:var(--marcador);margin:16px 0 0!important}
+.oc-fim em{font-style:normal;color:var(--toldo)}
+.oc-video{margin:0;padding:14px 14px 10px;border-radius:14px;background:linear-gradient(#2b2b2b,#151515);box-shadow:inset 0 0 0 2px #444,0 0 0 6px #8a5a2b,0 0 0 7px #5e3a16,0 22px 30px -14px #000c;transform:rotate(-.6deg)}
+.oc-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000}
+.oc-video figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-family:var(--letreiro);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:#cfcac0}
+.oc-video figcaption .rec{color:#ff5a5f}
+.oc-video figcaption .rec::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#ff2436;box-shadow:0 0 8px #ff2436;animation:pisca 2.4s infinite}
+@media (max-width:1180px){
+  .ocorrencia{grid-template-columns:260px minmax(0,1fr)}
+  .oc-video{grid-column:1 / -1;max-width:900px;width:100%;justify-self:center}
+}
+@media (max-width:700px){
+  .ocorrencia{grid-template-columns:1fr;gap:34px;margin-bottom:56px}
+  .oc-cartaz{max-width:340px;justify-self:center}
+  .oc-papel{padding:30px 20px 20px}
+  .oc-papel h2{font-size:25px}
+  .oc-carimbo{font-size:15px;right:10px}
+}
 </style>
 </head>
 <body>
@@ -372,6 +406,29 @@ img{max-width:100%}
   </div>
 </header>
 <div class="salao">
+  <section class="ocorrencia" id="ocorrencia" aria-labelledby="t-oc">
+    <figure class="oc-cartaz"><img src="arte/somos-todos-canario.webp?v=1" alt="Canário-da-terra no muro, ao lado do milho, com o letreiro Somos todos canário" width="1056" height="928"></figure>
+    <article class="oc-papel">
+      <span class="oc-carimbo">Fechado para reforma</span>
+      <p class="oc-num">Boletim de ocorrência nº 001 · 18/12/2026</p>
+      <h2 id="t-oc">Macaco-prego depreda o Boteco do Canário</h2>
+      <p>Na tarde de sexta-feira, um macaco-prego subiu no muro, sentou no balcão como se fosse freguês antigo e, em menos de quatro minutos, desmontou o boteco inteiro. Ninguém se feriu. O tira-gosto, esse não sobreviveu.</p>
+      <ol class="oc-tempo">
+        <li><b>14h31</b>Chega pelo muro e já vai direto no milho do balcão.</li>
+        <li><b>14h32</b>Abraça o toldo listrado e arranca o telhado com placa e tudo.</li>
+        <li><b>14h34</b>Raspa o que sobrou de quirera no muro e vai embora sem pagar a conta.</li>
+      </ol>
+      <p>Os fregueses estão de luto: o canário passa, procura o balcão e não acha. Mas a reforma já está marcada para o fim de semana.</p>
+      <p class="oc-fim">O boteco vai voltar mais forte. <em>Somos todos canário.</em></p>
+    </article>
+    <figure class="oc-video">
+      <video controls playsinline preload="none" poster="ocorrencia/capa.webp?v=1" width="1280" height="720">
+        <source src="ocorrencia/ataque.mp4?v=1" type="video/mp4">
+        Seu navegador não toca o vídeo. <a href="ocorrencia/ataque.mp4">Baixar a gravação</a>.
+      </video>
+      <figcaption><span class="rec">Câmera do muro · 18/12/2026</span><span>Gravação completa, 4 minutos, sem som</span></figcaption>
+    </figure>
+  </section>
   <div class="folhas">
     <aside class="lista" aria-labelledby="t-fregueses">
       <img class="pousado" src="arte/tico.webp?v=4" alt="" width="420" height="346">
