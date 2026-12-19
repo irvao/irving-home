@@ -401,7 +401,31 @@ img{max-width:100%}
 .livro .ocorrencia:last-child{margin-bottom:0}
 .oc-papel h3{margin:0 0 12px;font-family:var(--titulo);font-weight:400;font-size:30px;line-height:1.08;color:var(--cobalto-fundo)}
 .oc-carimbo{color:#2f7d32;border-color:#2f7d32}
-@media (max-width:700px){.oc-carimbo{right:22px;top:-20px;transform:rotate(3deg)}.oc-papel h3{font-size:25px}.livro{margin-top:60px}.livro-topo h2{font-size:25px}}
+@media (max-width:700px){.oc-carimbo{right:44px;top:-20px;transform:rotate(2deg)}.oc-papel h3{font-size:25px}.livro{margin-top:60px}.livro-topo h2{font-size:25px}}
+
+/* desfecho: comercial vertical num celular, embaixo da TV */
+.ocorrencia>.oc-cartaz{grid-column:1;grid-row:1 / span 2}
+.ocorrencia>.oc-papel{grid-column:2;grid-row:1 / span 2}
+.ocorrencia>.oc-video{grid-column:3;grid-row:1}
+.oc-reab{grid-column:3;grid-row:2;margin:0;display:flex;align-items:center;justify-content:center;gap:28px}
+.oc-cel{flex:none;width:250px;padding:10px;border-radius:30px;background:#111;box-shadow:inset 0 0 0 2px #3a3a3a,0 22px 30px -14px #000c;transform:rotate(2deg)}
+.oc-cel video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:21px;background:#000}
+.oc-reab figcaption{max-width:220px;padding:16px 18px;background:var(--papel);box-shadow:0 10px 16px -8px #0006;transform:rotate(-2deg);line-height:1.25}
+.oc-reab figcaption b{display:block;font-family:var(--letreiro);font-weight:700;font-size:13.5px;letter-spacing:.16em;text-transform:uppercase;color:#2f7d32}
+.oc-reab figcaption span{display:block;font-family:var(--titulo);font-size:21px;color:var(--cobalto-fundo);margin:4px 0 6px}
+.oc-reab figcaption small{display:block;font-family:var(--letreiro);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-fraca)}
+.oc-reab figcaption em{display:block;margin-top:10px;font-family:var(--pincel);font-style:normal;font-size:18px;color:var(--toldo)}
+@media (max-width:1180px){
+  .ocorrencia>.oc-cartaz,.ocorrencia>.oc-papel{grid-row:auto}
+  .ocorrencia>.oc-cartaz{grid-column:1}.ocorrencia>.oc-papel{grid-column:2}
+  .ocorrencia>.oc-video,.oc-reab{grid-column:1 / -1;grid-row:auto}
+}
+@media (max-width:700px){
+  .ocorrencia>.oc-cartaz,.ocorrencia>.oc-papel{grid-column:1}
+  .oc-reab{flex-direction:column;gap:22px}
+  .oc-cel{width:min(260px,80vw)}
+  .oc-reab figcaption{max-width:280px;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -457,6 +481,7 @@ img{max-width:100%}
           <li><b>14h31</b>Chega pelo muro e já vai direto no milho do balcão.</li>
           <li><b>14h32</b>Abraça o toldo listrado e arranca o telhado com placa e tudo.</li>
           <li><b>14h34</b>Raspa o que sobrou de quirera no muro e vai embora sem pagar a conta.</li>
+          <li><b>19/12</b>Boteco reformado, preso de novo no muro e reaberto, com direito a comercial.</li>
         </ol>
         <p>Os fregueses ficaram de luto: o canário passava, procurava o balcão e não achava. No sábado, 19/12, o dono reformou, prendeu tudo de novo no muro e o boteco reabriu as portas.</p>
         <p class="oc-fim">O boteco voltou mais forte. <em>Somos todos canário.</em></p>
@@ -467,6 +492,13 @@ img{max-width:100%}
           Seu navegador não toca o vídeo. <a href="ocorrencia/ataque.mp4">Baixar a gravação</a>.
         </video>
         <figcaption><span class="rec">Câmera do muro · 18/12/2026</span><span>Gravação completa, 4 minutos, sem som</span></figcaption>
+      </figure>
+      <figure class="oc-reab">
+        <div class="oc-cel"><video controls playsinline preload="none" poster="ocorrencia/reabertura-capa.webp?v=1" width="720" height="1280">
+          <source src="ocorrencia/reabertura.mp4?v=1" type="video/mp4">
+          Seu navegador não toca o vídeo. <a href="ocorrencia/reabertura.mp4">Baixar o comercial</a>.
+        </video></div>
+        <figcaption><b>Desfecho</b><span>O comercial da reabertura.</span><small>19/12/2026 · 25 segundos, com som</small><em>Reaberto, e dessa vez é pra ficar.</em></figcaption>
       </figure>
     </article>
   </section>
