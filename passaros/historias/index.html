@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Histórias e ocorrências · Boteco do Canário</title>
+<meta name="description" content="Histórias e ocorrências do Boteco do Canário, o comedouro de casa: o ataque do macaco-prego, a reforma e a reabertura.">
+<meta property="og:title" content="Histórias e ocorrências · Boteco do Canário">
+<meta property="og:description" content="O que já aconteceu no boteco, para não cair no esquecimento.">
+<meta property="og:image" content="https://irving.com.br/passaros/arte/somos-todos-canario.webp">
+<link rel="icon" href="../aves/canario.webp">
+<link rel="preload" as="image" href="../arte/placa.webp?v=5">
+<style>
+@font-face{font-family:"Alegreya";src:url("../fontes/alegreya-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Alegreya";src:url("../fontes/alegreya-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Caveat";src:url("../fontes/caveat-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Oswald";src:url("../fontes/oswald-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Oswald";src:url("../fontes/oswald-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Alfa Slab One";src:url("../fontes/alfa-slab-one-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Permanent Marker";src:url("../fontes/permanent-marker-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+/* Boteco do Canario: parede de azulejo, faixa azul, toldo vermelho e branco, pinho do comedouro */
+:root{
+  --azulejo:#f3f4ef;
+  --azulejo-cor:#b3cddc;
+  --rejunte:#cfd5cf;
+  --cal:#efe6d3;          /* parede pintada de cima */
+  --cobalto:#1f3f9e;
+  --cobalto-fundo:#142b72;
+  --toldo:#cf2229;
+  --toldo-fundo:#9b1a20;
+  --esmalte:#f6f1e4;
+  --papel:#fbf7ec;
+  --tinta:#2a241c;
+  --tinta-fraca:#6f6555;
+  --caneta:#1d3a8f;
+  --marcador:#1b1b1b;
+  --canario:#f2c230;
+  --latao:#c9a24a;
+  --giz:#efece1;
+  --giz-fraco:#aab2a6;
+  --titulo:"Alfa Slab One","Rockwell",Georgia,serif;
+  --letreiro:"Oswald","Arial Narrow","Franklin Gothic Medium",sans-serif;
+  --serifa:"Alegreya","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --lapis:"Caveat","Ink Free","Bradley Hand","Segoe Print",cursive;
+  --pincel:"Permanent Marker","Caveat","Segoe Print",cursive;
+  --t:44px;
+}
+*{box-sizing:border-box}
+html{color-scheme:light;background:var(--azulejo);overflow-x:hidden}
+body{margin:0;color:var(--tinta);font-family:var(--serifa);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background-color:var(--azulejo);
+  background-image:
+    radial-gradient(ellipse 60% 420px at 50% 220px,#fff8e455,transparent 70%),
+    radial-gradient(circle at 28% 22%,#ffffff8c,transparent 46%),
+    linear-gradient(90deg,var(--rejunte) 1.5px,transparent 1.5px),
+    linear-gradient(var(--rejunte) 1.5px,transparent 1.5px),
+    conic-gradient(var(--azulejo-cor) 25%,var(--azulejo) 0 50%,var(--azulejo-cor) 0 75%,var(--azulejo) 0);
+  background-size:100% 900px,var(--t) var(--t),var(--t) var(--t),var(--t) var(--t),calc(var(--t) * 2) calc(var(--t) * 2);
+  background-repeat:no-repeat,repeat,repeat,repeat,repeat}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--toldo);outline-offset:4px;border-radius:4px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+img{max-width:100%}
+
+/* ---------- parede de cima: placa, quadro de letras, pôster ---------- */
+.fachada{position:relative;background:var(--cal);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .28  0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 50% 100% at 50% 0,#fff7e3,transparent 75%);
+  box-shadow:inset 0 -12px 0 var(--cobalto),inset 0 -15px 0 var(--cobalto-fundo),0 6px 10px -6px #0005;padding-bottom:15px}
+.fachada-dentro{position:relative;max-width:1500px;margin:0 auto;padding:16px 30px 18px;display:flex;align-items:center;gap:22px 34px}
+.placa{flex:none;width:290px;height:auto;filter:drop-shadow(0 10px 10px #0004)}
+.feltro{position:relative;flex:none;min-width:290px;padding:12px 20px 13px;border-radius:3px;color:#f4f2ea;font-family:var(--letreiro);font-weight:500;text-transform:uppercase;letter-spacing:.09em;line-height:1.32;
+  background:repeating-linear-gradient(180deg,#141414 0 3px,#1f1f1f 3px 6px);
+  box-shadow:0 0 0 7px #8a5a2b,0 0 0 8px #5e3a16,inset 0 0 18px #000,0 14px 20px -6px #0007;transform:rotate(-1deg)}
+.feltro b{display:block;font-weight:700;font-size:15px;letter-spacing:.2em;color:var(--canario);margin-bottom:3px}
+.feltro span{display:block;font-size:17px;white-space:nowrap}
+.feltro span em{font-style:normal;color:#ffd6d6}
+.feltro p{margin:0;font-size:15px;max-width:30ch;white-space:normal}
+.poster{flex:none;width:122px;height:auto;transform:rotate(3deg);filter:drop-shadow(0 8px 8px #0004)}
+.relogio{flex:none;width:96px;height:auto;filter:drop-shadow(0 8px 8px #0004);align-self:flex-start}
+.tv{flex:none;width:150px;height:auto;filter:drop-shadow(0 10px 8px #0004);align-self:flex-start}
+.beija{animation:pairar 3.2s ease-in-out infinite}
+@keyframes pairar{50%{translate:0 -6px}}
+.porta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+@keyframes pisca{to{visibility:hidden}}
+.neon{font-family:var(--lapis);font-weight:600;font-size:34px;line-height:1;padding:.1em .45em .16em;border:3px solid #ffd7da;border-radius:14px;color:#fff3ec;background:#2a1416;transform:rotate(-4deg);
+  text-shadow:0 0 4px #fff,0 0 10px #ff4d5a,0 0 22px #ff2436,0 0 40px #ff2436;box-shadow:0 0 8px #ff4d5a,0 0 24px #ff243699,inset 0 0 12px #ff243677;animation:pisca 7s infinite}
+.neon.fechado{color:#8a6a6e;border-color:#5d4044;text-shadow:none;box-shadow:0 6px 10px -4px #0006;animation:none}
+@keyframes pisca{0%,93%,100%{opacity:1}94%{opacity:.35}95%{opacity:1}96.5%{opacity:.5}97.5%{opacity:1}}
+.fora{font-family:var(--letreiro);font-weight:500;font-size:14px;letter-spacing:.06em;color:var(--cobalto);text-underline-offset:3px}
+.fora:hover{color:var(--toldo)}
+
+.autor{display:inline-flex;flex-direction:column;align-items:center;padding:6px 14px 5px;background:#f6ecd4;border:2px solid var(--cobalto-fundo);border-radius:6px;box-shadow:0 6px 12px -6px #0006;font-family:var(--letreiro);line-height:1.1;text-align:center;transform:rotate(-1.5deg)}
+.autor small{font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-fraca)}
+.autor a{font-family:var(--pincel);font-size:19px;color:var(--toldo-fundo);text-decoration:none}
+.autor a:hover{color:var(--cobalto);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- o salao ---------- */
+.salao{max-width:1500px;margin:0 auto;padding:44px 30px 40px;overflow-x:clip;overflow-y:visible}
+.folhas{display:grid;grid-template-columns:300px minmax(0,1fr);gap:46px;align-items:start}
+
+/* lousa dos fregueses, com moldura de pinho e um tico-tico em cima */
+.lista{position:sticky;top:76px;max-height:calc(100vh - 92px);display:flex;flex-direction:column;padding:13px;border-radius:5px;
+  background:url("../arte/pinho.webp?v=4") 0 0/300px auto;
+  box-shadow:inset 2px 2px 0 #ffe7b866,inset -2px -2px 0 #5a35104d,inset 0 0 0 1px #6b3f12,0 26px 34px -16px #000b,0 6px 10px #0004}
+.pousado{position:absolute;z-index:3;right:14px;top:-62px;width:96px;height:auto;filter:drop-shadow(0 4px 3px #0004);pointer-events:none}
+.quadro{min-height:0;overflow:auto;padding:16px 16px 12px;background:#1f2824 url("../arte/lousa.webp?v=4") center/cover;border-radius:2px;color:var(--giz);box-shadow:inset 0 3px 9px #000c,inset 0 0 0 1px #000;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.lista::after{content:"";position:absolute;left:8px;right:8px;bottom:-12px;height:14px;border-radius:2px 2px 5px 5px;background:url("../arte/pinho.webp?v=4") 0 60%/300px auto;box-shadow:inset 0 2px 0 #ffe7b855,0 8px 10px -4px #0008}
+.lista::before{content:"";position:absolute;z-index:2;right:44px;bottom:-9px;width:46px;height:9px;border-radius:3px;background:linear-gradient(#fff,#d9d6cc);box-shadow:0 1px 1px #0005;transform:rotate(-4deg)}
+.lista h2{font-family:var(--lapis);font-weight:600;font-size:34px;line-height:1;margin:0;text-align:center;color:var(--giz)}
+.giz-sub{display:block;text-align:center;font-family:var(--lapis);font-size:19px;color:var(--canario);margin:2px 0 10px;opacity:.92}
+.lista ul{list-style:none;margin:0;padding:0}
+.linha{display:grid;grid-template-columns:20px 1fr auto;column-gap:9px;align-items:baseline;width:100%;padding:6px 6px 6px 2px;border-bottom:1.5px dashed #ffffff24;border-radius:3px;font-family:var(--lapis);color:var(--giz)}
+.linha:hover{background:#ffffff0c}
+.linha .marca{width:15px;height:15px;border:2px solid var(--giz-fraco);border-radius:2px;align-self:center;position:relative}
+.linha[aria-pressed="true"] .marca{border-color:var(--canario)}
+.linha[aria-pressed="true"] .marca::after{content:"";position:absolute;left:3px;top:-6px;width:6px;height:13px;border:solid var(--canario);border-width:0 3px 3px 0;transform:rotate(40deg)}
+.linha .nome{font-size:24px;line-height:1.1}
+.linha[aria-pressed="true"] .nome{color:var(--canario)}
+.linha .conta{font-size:24px;font-variant-numeric:tabular-nums}
+.linha .nota{grid-column:2 / 4;font-size:17.5px;color:var(--giz-fraco);line-height:1.1}
+.linha.geral .nome{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#ffffff44}
+.dica{font-family:var(--lapis);font-size:18.5px;line-height:1.15;color:var(--giz-fraco);margin:12px 2px 0}
+.aviso-casa{font-family:var(--lapis);font-size:21px;line-height:1.05;text-align:center;color:var(--canario);margin:14px 0 2px;padding-top:10px;border-top:1.5px dashed #ffffff24}
+
+/* o dia: aviso escrito a pincel num papel colado com fita */
+.dia{margin:0 0 50px}
+.dia h2{position:relative;display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 54px;padding:12px 24px 10px;font-family:var(--pincel);font-weight:400;font-size:25px;line-height:1.15;color:var(--marcador);background:var(--papel);
+  box-shadow:0 1px 0 #0001,0 10px 16px -8px #0006;transform:rotate(-1.2deg)}
+.dia h2::before,.dia h2::after{content:"";position:absolute;top:-10px;width:62px;height:22px;background:#efe2b3d9;box-shadow:0 1px 2px #0002}
+.dia h2::before{left:-14px;transform:rotate(-28deg)}.dia h2::after{right:-14px;transform:rotate(26deg)}
+.dia h2 .hoje{color:var(--toldo)}
+.dia h2 small{font-family:var(--pincel);font-size:18px;color:var(--toldo);white-space:nowrap}
+.mural{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:40px 30px;grid-auto-flow:dense;perspective:1400px}
+
+/* retratos dos fregueses: quadro pendurado no prego, com paspatur */
+.foto{position:relative;display:block;align-self:start;width:100%;color:var(--tinta);--rx:0deg;--ry:0deg;transform:rotate(var(--giro,0deg)) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.foto::before,.foto::after{content:none}
+.foto:hover,.foto:focus-visible{transition:transform .12s ease-out}
+.moldura{position:relative;display:block;padding:11px;border-radius:2px;background:url("../arte/pinho.webp?v=4") 0 0/300px auto;
+  box-shadow:inset 2px 2px 0 #ffe7b880,inset -2px -2px 0 #6b3f1266,inset 0 0 0 1px #7a4a1a,0 22px 26px -14px #000a,0 5px 8px #0004;transition:box-shadow .3s}
+.foto.escura .moldura{background:linear-gradient(135deg,#5a3a24,#2e1c10 60%,#4a2f1c);box-shadow:inset 2px 2px 0 #a97a5466,inset -2px -2px 0 #0008,inset 0 0 0 1px #1a0f08,0 22px 26px -14px #000a,0 5px 8px #0004}
+.foto:hover .moldura{box-shadow:inset 2px 2px 0 #ffe7b880,inset -2px -2px 0 #6b3f1266,inset 0 0 0 1px #7a4a1a,0 36px 40px -18px #000c,0 10px 14px #0005}
+/* molduras geradas (border-image) */
+.foto.m .moldura{padding:0;background:none;border:18px solid transparent;border-radius:0;box-shadow:0 22px 26px -14px #000a,0 5px 8px #0004}
+.foto.m:hover .moldura{box-shadow:0 36px 40px -18px #000c,0 10px 14px #0005}
+.foto.m .brilho{inset:0}
+.foto.azul .moldura{border-image:url("../arte/mold-azul.webp?v=5") 77 / 19px stretch;border-width:19px}
+.foto.azul2 .moldura{border-image:url("../arte/mold-azul2.webp?v=5") 82 / 19px stretch;border-width:19px}
+.foto.azul3 .moldura{border-image:url("../arte/mold-azul3.webp?v=5") 77 / 19px stretch;border-width:19px}
+.foto.azul4 .moldura{border-image:url("../arte/mold-azul4.webp?v=5") 75 / 19px stretch;border-width:19px}
+.foto.azul5 .moldura{border-image:url("../arte/mold-azul5.webp?v=5") 77 / 19px stretch;border-width:19px}
+.foto.azul6 .moldura{border-image:url("../arte/mold-azul6.webp?v=5") 74 / 19px stretch;border-width:19px}
+.foto.destaque.m .moldura{border-width:30px;border-image-width:30px}
+.foto.destaque.m .brilho{inset:0}
+.paspatur{position:relative;display:block;padding:9px 9px 10px;background:var(--papel);box-shadow:inset 0 2px 4px #0005,inset 0 0 0 1px #00000014}
+.janela{display:block;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#cfc6b2;box-shadow:0 0 0 1px #0002,inset 0 0 10px #0006}
+.janela img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;transform-origin:0 0}
+.brilho{position:absolute;inset:11px;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff2e 42%,#ffffff10 50%,transparent 58%);background-size:220% 100%;background-position:var(--bx,70%) 0;mix-blend-mode:screen;transition:background-position .3s}
+.estrela{position:absolute;right:7px;top:7px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;
+  background:radial-gradient(circle,#d8262e 0 54%,transparent 55%),repeating-conic-gradient(#b81d24 0 9deg,#7d1016 9deg 18deg);box-shadow:0 3px 5px #000a,inset 0 0 0 1px #0004;text-shadow:0 1px 0 #0006}
+.faixa{position:absolute;left:-6px;bottom:12px;padding:5px 14px 4px 12px;color:#2a1f05;font-family:var(--letreiro);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  background:linear-gradient(180deg,#ffe58a,var(--canario) 45%,#d19e14);box-shadow:0 3px 6px #0006;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%)}
+.legenda{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:9px}
+.quem{font-family:var(--letreiro);font-weight:500;font-size:19px;line-height:1.15;color:#152a6b;overflow-wrap:anywhere}
+.hora{font-family:var(--letreiro);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;color:var(--toldo-fundo);border:1.5px solid currentColor;border-radius:4px;padding:0 6px;white-space:nowrap}
+.frase{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:var(--lapis);font-size:20px;line-height:1.1;color:var(--caneta);margin-top:4px;min-height:2.2em}
+.foto.destaque{grid-column:span 2;grid-row:span 2}
+.foto.destaque .moldura{padding:15px}
+.foto.destaque .brilho{inset:15px}
+.foto.destaque .paspatur{padding:13px 13px 14px}
+.foto.destaque .quem{font-size:30px}
+.foto.destaque .hora{font-size:17px}
+.foto.destaque .frase{font-size:29px;-webkit-line-clamp:3;min-height:0;margin-top:6px}
+.foto .visita{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 3px #0005)}
+.foto.destaque .visita{left:18px;top:-58px;width:132px}
+.foto .visita.pousa{right:-8px;top:-64px;width:92px}
+.foto .visita.beija{right:-34px;top:-40px;width:96px}
+
+/* enfeites da parede no meio dos retratos */
+.enfeite{position:relative;display:flex;align-items:center;justify-content:center;align-self:center;pointer-events:none}
+.enfeite img{width:100%;height:auto;filter:drop-shadow(0 12px 12px #0004)}
+.enfeite.cardapio img{max-width:200px;transform:rotate(1.5deg)}
+.enfeite.fiado img{max-width:240px;transform:rotate(-4deg)}
+.enfeite.plaqueta img{max-width:210px;transform:rotate(2deg)}
+
+.vazio{max-width:54ch;color:var(--tinta-fraca);font-size:19px;margin:20px 0;padding:24px 26px;background:var(--papel);box-shadow:0 18px 26px -12px #0007;transform:rotate(-1deg);border-radius:2px}
+.vazio b{display:block;font-family:var(--pincel);font-weight:400;font-size:28px;color:var(--toldo);line-height:1.1;margin-bottom:8px}
+
+/* ---------- o chao do boteco: engradados, mesa de plastico e o sabia ---------- */
+.rodape{position:relative;margin-top:20px;overflow:hidden}
+.rodape::before{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;
+  background:linear-gradient(180deg,#0000003d,transparent 30%),linear-gradient(90deg,#00000024 1.5px,transparent 1.5px) 0 0/64px 64px,linear-gradient(#00000024 1.5px,transparent 1.5px) 0 0/64px 64px,linear-gradient(180deg,#a64b2f,#8a3822);box-shadow:inset 0 3px 0 #6e2a18}
+.rodape-dentro{position:relative;max-width:1500px;margin:0 auto}
+.rodape-dentro::after{content:"";display:block;height:300px}
+.rodape img{position:absolute;bottom:40px;height:auto;filter:drop-shadow(0 14px 8px #0005)}
+.rodape .engradados{left:20px;width:180px}
+.rodape .mesa{left:50%;width:420px;margin-left:-210px;bottom:34px}
+.rodape .sabia{right:110px;width:190px;bottom:44px}
+.rodape .rolinha{right:330px;width:150px;bottom:48px}
+.assinatura{position:relative;width:fit-content;max-width:min(640px,92vw);margin:10px auto 0;padding:14px 26px 12px;background:#f6ecd4;border:3px solid var(--cobalto-fundo);border-radius:6px;box-shadow:0 6px 14px #0003;text-align:center;font-family:var(--pincel);font-size:22px;line-height:1.25;color:var(--cobalto-fundo);transform:rotate(-1deg)}
+.assinatura small{display:block;font-family:var(--letreiro);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-fraca);margin-top:6px}
+
+/* ---------- foto grande ---------- */
+.mesa-foto{position:fixed;inset:0;z-index:20;display:grid;grid-template-rows:minmax(0,1fr) auto;background:radial-gradient(ellipse 80% 70% at 50% 35%,#2b2a26,#0d0c0a 80%)}
+.mesa-foto:fullscreen{background:#0a0908}
+.palco{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:22px 70px 8px;touch-action:none}
+.palco img{max-width:100%;max-height:100%;width:auto;height:auto;min-height:0;padding:0;background:#fff;border:6px solid #fff;border-radius:2px;box-shadow:0 30px 60px -20px #000,0 0 0 1px #0006;cursor:zoom-in;transition:transform .16s ease;will-change:transform;user-select:none;-webkit-user-drag:none}
+.palco.perto img{cursor:zoom-out}
+.vira{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:50px;height:78px;border-radius:8px;color:#fff;font-size:38px;line-height:76px;text-align:center;background:linear-gradient(180deg,#2a52bf,#1b3a8f);box-shadow:inset 0 0 0 2px var(--esmalte),0 8px 16px -6px #000c}
+.vira:hover{filter:brightness(1.15)}
+.vira.antes{left:10px}.vira.depois{right:10px}
+.vira:disabled{opacity:.25;cursor:default;filter:none}
+.ficha{padding:14px 28px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:end;max-width:1200px;width:100%;margin:0 auto}
+.ficha h3{margin:0;font-family:var(--titulo);font-weight:400;font-size:30px;line-height:1.1;color:var(--esmalte)}
+.ficha .quando{color:#c9c2b2}
+.ficha .dito{font-family:var(--lapis);font-size:27px;line-height:1.1;color:var(--canario);margin-top:3px}
+.botoes{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+.botao{padding:8px 15px 7px;border-radius:7px;color:var(--esmalte);font-family:var(--letreiro);font-weight:500;font-size:15px;letter-spacing:.07em;text-transform:uppercase;line-height:1.2;
+  background:linear-gradient(172deg,#ffffff26 0 35%,transparent 36%),linear-gradient(180deg,#2a52bf,#1b3a8f);box-shadow:inset 0 0 0 2px #ffffffb0,0 6px 12px -6px #000c}
+.botao:hover{filter:brightness(1.15)}
+.botao.marcado{background:linear-gradient(172deg,#ffffff40 0 35%,transparent 36%),linear-gradient(180deg,#ffd75a,#e0a91a);color:#2a1f05}
+.botao.perigo:hover{background:linear-gradient(172deg,#ffffff26 0 35%,transparent 36%),linear-gradient(180deg,#e2353c,#a81d24);filter:none}
+.botao.firme{background:linear-gradient(172deg,#ffffff26 0 35%,transparent 36%),linear-gradient(180deg,#e2353c,#a81d24)}
+.emenda{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding-top:6px}
+.emenda label,.emenda span{font-family:var(--lapis);font-size:23px;color:var(--canario)}
+.emenda input{font:inherit;font-family:var(--lapis);font-size:23px;padding:4px 12px;min-width:240px;background:var(--papel);color:var(--caneta);border:0;border-radius:4px;box-shadow:inset 0 2px 4px #0004}
+
+.aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) rotate(-1.5deg);z-index:30;background:var(--papel);color:var(--tinta);padding:12px 18px;border-radius:2px;box-shadow:0 14px 30px #0008;display:flex;gap:16px;align-items:center;max-width:calc(100vw - 30px);font-family:var(--pincel);font-size:20px;line-height:1.15}
+.aviso button{font-family:var(--letreiro);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--toldo-fundo);text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1380px){
+  .tv{display:none}
+  .placa{width:270px}
+}
+@media (max-width:1150px){
+  .poster,.relogio{display:none}
+}
+@media (max-width:820px){
+  .autor{padding:4px 9px 3px}
+  .autor small{font-size:9px}
+  .autor a{font-size:14px}
+  body{font-size:16px;--t:36px}
+  .fachada-dentro{flex-wrap:wrap;justify-content:center;padding:12px 14px 14px;gap:14px}
+  .placa{width:min(230px,60vw)}
+  .feltro{min-width:0;width:100%;transform:none;padding:9px 12px 10px;display:grid;grid-template-columns:auto auto;justify-content:space-between;column-gap:10px}
+  .feltro b{grid-column:1 / -1;font-size:12px}
+  .feltro span{font-size:12px;letter-spacing:.05em}
+  .feltro span:nth-of-type(2){grid-row:3}
+  .feltro p{grid-column:1 / -1}
+  .porta{position:static;margin:0;order:1}
+  .feltro{order:2}
+  .neon{font-size:20px;border-width:2px}
+      .fora{display:none}
+  .salao{padding:30px 14px 30px}
+  .folhas{grid-template-columns:minmax(0,1fr);gap:34px}
+  .lista{position:relative;top:0;max-height:none;padding:9px}
+  .pousado{width:70px;top:-46px}
+  .quadro{padding:10px 10px 8px;overflow:visible}
+  .lista h2{font-size:26px}
+  .giz-sub,.linha .marca,.linha .nota,.dica,.aviso-casa{display:none}
+  .lista ul{display:flex;gap:8px;overflow-x:auto;padding:8px 0 6px;scrollbar-width:thin}
+  .linha{grid-template-columns:auto auto;column-gap:7px;width:auto;flex:none;padding:3px 12px;border:1.5px dashed #ffffff55;border-radius:18px;white-space:nowrap}
+  .linha .nome,.linha .conta{font-size:21px}
+  .linha[aria-pressed="true"]{border-color:var(--canario);border-style:solid}
+  .dia h2{font-size:19px;padding:9px 16px 8px;margin-bottom:46px}
+  .dia h2 small{font-size:15px}
+  .mural{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+  .moldura{padding:7px}
+  .brilho{inset:7px}
+  .paspatur{padding:6px 6px 7px}
+  .quem{font-size:16px}
+  .hora{font-size:12.5px;padding:0 4px}
+  .frase{font-size:18px}
+  .foto.destaque .moldura{padding:10px}
+  .foto.destaque .brilho{inset:10px}
+  .foto.m .moldura{padding:0;border-width:12px;border-image-width:12px}
+  .foto.destaque.m .moldura{padding:0;border-width:18px;border-image-width:18px}
+  .foto.m .brilho,.foto.destaque.m .brilho{inset:0}
+  .foto.destaque .paspatur{padding:8px}
+  .foto.destaque .quem{font-size:23px}
+  .foto.destaque .frase{font-size:23px}
+  .foto.destaque .visita{width:96px;top:-44px}
+  .foto .visita.pousa{width:68px;top:-48px;right:-4px}
+  .foto .visita.beija{width:70px;right:-10px;top:-34px}
+  .faixa{font-size:11px}
+  .enfeite.cardapio img{max-width:150px}.enfeite.fiado img,.enfeite.plaqueta img{max-width:160px}
+  .rodape-dentro::after{height:200px}
+  .rodape::before{height:64px}
+  .rodape img{bottom:26px}
+  .rodape .engradados{left:6px;width:100px}
+  .rodape .mesa{width:230px;margin-left:-95px;bottom:22px}
+  .rodape .sabia{right:4px;width:110px;bottom:30px}
+  .rodape .rolinha{display:none}
+  .assinatura{font-size:17px;padding:10px 14px}
+  .palco{padding:12px 8px 70px}
+  .palco img{border-width:4px}
+  .vira{top:auto;bottom:8px;transform:none;width:46px;height:54px;line-height:52px;font-size:32px}
+  .ficha{grid-template-columns:minmax(0,1fr);padding:8px 14px 14px}
+  .ficha h3{font-size:24px}
+  .ficha .dito{font-size:22px}
+  .botoes{justify-content:flex-start}
+  .emenda input{min-width:0;flex:1 1 160px}
+}
+@media (prefers-reduced-motion:reduce){
+  .foto,.palco img{transition:none}
+  .foto{transform:none}
+  .neon,.beija,}
+/* ---------- só no site público ---------- */
+.volta{font-family:var(--letreiro);font-weight:500;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalto);text-decoration:none;padding:6px 12px;border:2px solid currentColor;border-radius:6px;background:#ffffff80}
+.volta:hover{color:var(--toldo)}
+.feltro span{white-space:normal}
+.lista ul li.linha{cursor:default}
+.lista .linha{grid-template-columns:34px 1fr auto}
+.linha .marca{border:0;width:auto;font-family:var(--lapis);font-size:19px;color:var(--canario);text-align:right}
+.linha .nota i{font-style:italic}
+.paginas{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:10px 0 0}
+.paginas .botao{min-width:46px;min-height:44px;text-align:center}
+.paginas .botao:disabled{opacity:.35;cursor:default;filter:none}
+.semfoto{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--lapis);font-size:20px;color:#fff9}
+.balcao{position:relative;margin:60px auto 0;max-width:1180px;padding:13px;border-radius:5px;background:url("../arte/pinho.webp?v=4") 0 0/300px auto;
+  box-shadow:inset 2px 2px 0 #ffe7b866,inset -2px -2px 0 #5a35104d,inset 0 0 0 1px #6b3f12,0 26px 34px -16px #000b,0 6px 10px #0004}
+.balcao .quadro{padding:22px clamp(16px,3vw,40px) 26px}
+.balcao h2{font-family:var(--lapis);font-weight:600;font-size:40px;line-height:1;margin:0;text-align:center;color:var(--giz)}
+.balcao .giz-sub{font-size:21px;max-width:62ch;margin:6px auto 22px}
+.graf{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,60px)}
+.graf h3{margin:0;font-family:var(--lapis);font-weight:600;font-size:28px;color:var(--giz)}
+.graf p{margin:0 0 16px;font-family:var(--lapis);font-size:19px;color:var(--giz-fraco)}
+.horas{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:190px;border-bottom:2px solid #efece1bb}
+.horas div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.horas i{width:100%;background:repeating-linear-gradient(135deg,#efece1cc 0 2px,transparent 2px 5px);border:2px solid #efece1cc;border-bottom:0;border-radius:3px 3px 0 0}
+.horas .pico i{background:repeating-linear-gradient(135deg,var(--canario) 0 2px,transparent 2px 5px);border-color:var(--canario)}
+.horas b{font-family:var(--lapis);font-weight:600;font-size:19px;color:var(--giz);margin-bottom:2px}
+.horas .pico b{color:var(--canario)}
+.eixo{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;font-family:var(--lapis);font-size:18px;color:var(--giz-fraco);text-align:center;margin-top:4px}
+.ldias div{display:grid;grid-template-columns:4.4em minmax(0,1fr) 1.8em;gap:10px;align-items:center;font-family:var(--lapis);font-size:20px;color:var(--giz);padding:1px 0}
+.ldias span{color:var(--giz-fraco);white-space:nowrap}
+.ldias i{height:11px;background:repeating-linear-gradient(135deg,#efece1cc 0 2px,transparent 2px 5px);border:2px solid #efece1cc;border-radius:2px}
+.ldias .hj i{background:repeating-linear-gradient(135deg,var(--canario) 0 2px,transparent 2px 5px);border-color:var(--canario)}
+.ldias b{font-weight:600;text-align:right}
+.balcao::after{content:"";position:absolute;left:8px;right:8px;bottom:-12px;height:14px;border-radius:2px 2px 5px 5px;background:url("../arte/pinho.webp?v=4") 0 60%/300px auto;box-shadow:inset 0 2px 0 #ffe7b855,0 8px 10px -4px #0008}
+.ficha .sci{color:#a9a294;margin-left:6px}
+.palco img[hidden]{display:none}
+@media (max-width:820px){
+  .volta{font-size:12px;padding:4px 8px}
+  .folhas>main{order:1}.folhas>.lista{order:2}
+  .lista .giz-sub,.lista .aviso-casa{display:block}
+  .lista ul{display:block;overflow:visible;padding:0}
+  .lista ul li.linha{display:grid;grid-template-columns:34px 1fr auto;column-gap:9px;width:100%;border:0;border-bottom:1.5px dashed #ffffff24;border-radius:0;padding:6px 4px;white-space:normal}
+  .lista .linha .marca,.lista .linha .nota{display:block}
+  .pousado{width:70px;top:-46px}
+  .graf{grid-template-columns:minmax(0,1fr)}
+  .horas,.eixo{gap:3px}.eixo{font-size:14px}.horas b{font-size:15px}
+  .balcao{margin-top:44px;padding:9px}
+  .balcao h2{font-size:30px}
+  .paginas .botao{padding:8px 11px 7px}
+}
+
+/* ---------- boletim de ocorrencia: o ataque do macaco-prego (18/12/2026) ---------- */
+.ocorrencia{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1.3fr);gap:34px 40px;align-items:start;margin:0 0 70px}
+.oc-cartaz{margin:0;transform:rotate(-2deg);padding:10px;background:#fff;box-shadow:0 1px 0 #0001,0 18px 26px -12px #000a}
+.oc-cartaz img{display:block;width:100%;height:auto}
+.oc-papel{position:relative;padding:30px 30px 24px;background:var(--papel);box-shadow:0 1px 0 #0001,0 16px 24px -12px #0008;transform:rotate(.6deg)}
+.oc-papel::before,.oc-papel::after{content:"";position:absolute;top:-11px;width:70px;height:24px;background:#efe2b3d9;box-shadow:0 1px 2px #0002}
+.oc-papel::before{left:-12px;transform:rotate(-24deg)}.oc-papel::after{right:-12px;transform:rotate(22deg)}
+.oc-carimbo{position:absolute;right:16px;top:-22px;padding:4px 14px 3px;border:4px double var(--toldo);border-radius:6px;font-family:var(--titulo);font-size:19px;letter-spacing:.04em;text-transform:uppercase;color:var(--toldo);background:#fbf7eccc;transform:rotate(7deg);box-shadow:0 4px 8px -4px #0005}
+.oc-num{margin:0 0 4px;font-family:var(--letreiro);font-weight:500;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-fraca)}
+.oc-papel h2{margin:0 0 12px;font-family:var(--titulo);font-weight:400;font-size:30px;line-height:1.08;color:var(--cobalto-fundo)}
+.oc-papel p{margin:0 0 12px}
+.oc-tempo{list-style:none;margin:6px 0 14px;padding:0;border-left:3px solid var(--toldo)}
+.oc-tempo li{position:relative;padding:3px 0 5px 16px;line-height:1.3}
+.oc-tempo li::before{content:"";position:absolute;left:-7.5px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--toldo);box-shadow:0 0 0 3px var(--papel)}
+.oc-tempo b{font-family:var(--letreiro);font-weight:700;color:var(--toldo-fundo);margin-right:6px}
+.oc-fim{font-family:var(--pincel);font-size:21px;line-height:1.2;color:var(--marcador);margin:16px 0 0!important}
+.oc-fim em{font-style:normal;color:var(--toldo)}
+.oc-video{margin:0;padding:14px 14px 10px;border-radius:14px;background:linear-gradient(#2b2b2b,#151515);box-shadow:inset 0 0 0 2px #444,0 0 0 6px #8a5a2b,0 0 0 7px #5e3a16,0 22px 30px -14px #000c;transform:rotate(-.6deg)}
+.oc-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000}
+.oc-video figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-family:var(--letreiro);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:#cfcac0}
+.oc-video figcaption .rec{color:#ff5a5f}
+.oc-video figcaption .rec::before{content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:#ff2436;box-shadow:0 0 8px #ff2436;animation:pisca 2.4s infinite}
+@media (max-width:1180px){
+  .ocorrencia{grid-template-columns:260px minmax(0,1fr)}
+  .oc-video{grid-column:1 / -1;max-width:900px;width:100%;justify-self:center}
+}
+@media (max-width:700px){
+  .ocorrencia{grid-template-columns:1fr;gap:34px;margin-bottom:56px}
+  .oc-cartaz{max-width:340px;justify-self:center}
+  .oc-papel{padding:30px 20px 20px}
+  .oc-papel h2{font-size:25px}
+  .oc-carimbo{font-size:15px;right:10px}
+}
+
+/* livro de ocorrencias: uma entrada <article class="ocorrencia"> por incidente, a mais nova primeiro */
+.livro{max-width:1500px;margin:80px auto 0}
+.livro-topo{text-align:center;margin:0 0 46px}
+.livro-topo h2{display:inline-block;margin:0;padding:10px 26px 8px;font-family:var(--pincel);font-weight:400;font-size:30px;line-height:1.1;color:var(--marcador);background:var(--papel);box-shadow:0 1px 0 #0001,0 10px 16px -8px #0006;transform:rotate(-1deg)}
+.livro-topo p{margin:14px 0 0;font-family:var(--lapis);font-size:22px;color:var(--tinta-fraca)}
+.livro .ocorrencia{margin:0 0 60px}
+.livro .ocorrencia:last-child{margin-bottom:0}
+.oc-papel h3{margin:0 0 12px;font-family:var(--titulo);font-weight:400;font-size:30px;line-height:1.08;color:var(--cobalto-fundo)}
+.oc-carimbo{color:#2f7d32;border-color:#2f7d32}
+@media (max-width:700px){.oc-carimbo{right:44px;top:-20px;transform:rotate(2deg)}.oc-papel h3{font-size:25px}.livro{margin-top:60px}.livro-topo h2{font-size:25px}}
+
+/* desfecho: comercial vertical num celular, embaixo da TV */
+.ocorrencia>.oc-cartaz{grid-column:1;grid-row:1 / span 2}
+.ocorrencia>.oc-papel{grid-column:2;grid-row:1 / span 2}
+.ocorrencia>.oc-video{grid-column:3;grid-row:1}
+.oc-reab{grid-column:3;grid-row:2;margin:0;display:flex;align-items:center;justify-content:center;gap:28px}
+.oc-cel{flex:none;width:250px;padding:10px;border-radius:30px;background:#111;box-shadow:inset 0 0 0 2px #3a3a3a,0 22px 30px -14px #000c;transform:rotate(2deg)}
+.oc-cel video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:21px;background:#000}
+.oc-reab figcaption{max-width:220px;padding:16px 18px;background:var(--papel);box-shadow:0 10px 16px -8px #0006;transform:rotate(-2deg);line-height:1.25}
+.oc-reab figcaption b{display:block;font-family:var(--letreiro);font-weight:700;font-size:13.5px;letter-spacing:.16em;text-transform:uppercase;color:#2f7d32}
+.oc-reab figcaption span{display:block;font-family:var(--titulo);font-size:21px;color:var(--cobalto-fundo);margin:4px 0 6px}
+.oc-reab figcaption small{display:block;font-family:var(--letreiro);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-fraca)}
+.oc-reab figcaption em{display:block;margin-top:10px;font-family:var(--pincel);font-style:normal;font-size:18px;color:var(--toldo)}
+@media (max-width:1180px){
+  .ocorrencia>.oc-cartaz,.ocorrencia>.oc-papel{grid-row:auto}
+  .ocorrencia>.oc-cartaz{grid-column:1}.ocorrencia>.oc-papel{grid-column:2}
+  .ocorrencia>.oc-video,.oc-reab{grid-column:1 / -1;grid-row:auto}
+}
+@media (max-width:700px){
+  .ocorrencia>.oc-cartaz,.ocorrencia>.oc-papel{grid-column:1}
+  .oc-reab{flex-direction:column;gap:22px}
+  .oc-cel{width:min(260px,80vw)}
+  .oc-reab figcaption{max-width:280px;text-align:center}
+}
+
+/* pagina propria das historias */
+.livro.so{margin-top:10px}
+.livro-volta{text-align:center;margin:70px 0 0}
+</style>
+</head>
+<body>
+<header class="fachada">
+  <div class="fachada-dentro">
+    <h1 class="sr">Histórias e ocorrências do Boteco do Canário</h1>
+    <img class="placa" src="../arte/placa.webp?v=5" alt="Boteco do Canário" width="1100" height="636">
+    <div class="feltro"><b>Histórias e ocorrências</b><span>O que já aconteceu</span><span>no boteco</span></div>
+    <img class="poster" src="../arte/poster.webp?v=4" alt="" width="431" height="600">
+    <img class="relogio" src="../arte/relogio.webp?v=4" alt="" width="346" height="420">
+    <img class="tv" src="../arte/tv.webp?v=4" alt="" width="460" height="402">
+    <div class="porta"><span class="autor"><small>Feito por</small><a href="https://www.instagram.com/irvao1/" target="_blank" rel="noopener">Irving Arruda</a></span><a class="volta" href="../">&#8249; Voltar ao boteco</a></div>
+  </div>
+</header>
+<div class="salao">
+  <section class="livro so" id="ocorrencias" aria-labelledby="t-livro">
+    <header class="livro-topo"><h2 id="t-livro">Livro de ocorrências</h2><p>O que já aconteceu no boteco, para não cair no esquecimento.</p></header>
+    <article class="ocorrencia" id="macaco-prego-2026-12-18" aria-labelledby="t-oc1">
+      <figure class="oc-cartaz"><img src="../arte/somos-todos-canario.webp?v=1" alt="Canário-da-terra no muro, ao lado do milho, com o letreiro Somos todos canário" width="1056" height="928"></figure>
+      <div class="oc-papel">
+        <span class="oc-carimbo">Reaberto 19/12</span>
+        <p class="oc-num">Boletim de ocorrência nº 001 · 18/12/2026</p>
+        <h3 id="t-oc1">Macaco-prego depreda o Boteco do Canário</h3>
+        <p>Na tarde de sexta-feira, um macaco-prego subiu no muro, sentou no balcão como se fosse freguês antigo e, em menos de quatro minutos, desmontou o boteco inteiro. Ninguém se feriu. O tira-gosto, esse não sobreviveu.</p>
+        <ol class="oc-tempo">
+          <li><b>14h31</b>Chega pelo muro e já vai direto no milho do balcão.</li>
+          <li><b>14h32</b>Abraça o toldo listrado e arranca o telhado com placa e tudo.</li>
+          <li><b>14h34</b>Raspa o que sobrou de quirera no muro e vai embora sem pagar a conta.</li>
+          <li><b>19/12</b>Boteco reformado, preso de novo no muro e reaberto, com direito a comercial.</li>
+        </ol>
+        <p>Os fregueses ficaram de luto: o canário passava, procurava o balcão e não achava. No sábado, 19/12, o dono reformou, prendeu tudo de novo no muro e o boteco reabriu as portas.</p>
+        <p class="oc-fim">O boteco voltou mais forte. <em>Somos todos canário.</em></p>
+      </div>
+      <figure class="oc-video">
+        <video controls playsinline preload="none" poster="../ocorrencia/capa.webp?v=1" width="1280" height="720">
+          <source src="../ocorrencia/ataque.mp4?v=1" type="video/mp4">
+          Seu navegador não toca o vídeo. <a href="../ocorrencia/ataque.mp4">Baixar a gravação</a>.
+        </video>
+        <figcaption><span class="rec">Câmera do muro · 18/12/2026</span><span>Gravação completa, 4 minutos, sem som</span></figcaption>
+      </figure>
+      <figure class="oc-reab">
+        <div class="oc-cel"><video controls playsinline preload="none" poster="../ocorrencia/reabertura-capa.webp?v=1" width="720" height="1280">
+          <source src="../ocorrencia/reabertura.mp4?v=1" type="video/mp4">
+          Seu navegador não toca o vídeo. <a href="../ocorrencia/reabertura.mp4">Baixar o comercial</a>.
+        </video></div>
+        <figcaption><b>Desfecho</b><span>O comercial da reabertura.</span><small>19/12/2026 · 25 segundos, com som</small><em>Reaberto, e dessa vez é pra ficar.</em></figcaption>
+      </figure>
+    </article>
+  </section>
+  <p class="livro-volta"><a class="volta" href="../">&#8249; Voltar ao boteco</a></p>
+</div>
+<footer class="rodape">
+  <div class="rodape-dentro">
+    <p class="assinatura">Boteco do Canário: aceitamos alpiste, painço e quirera.<br>Gato não entra.<small>Fotos da câmera do muro de casa, identificadas e legendadas por IA, atualizadas uma vez por dia</small></p>
+    <img class="engradados" src="../arte/engradados.webp?v=4" alt="" width="354" height="700">
+    <img class="mesa" src="../arte/mesa.webp?v=4" alt="" width="900" height="589">
+    <img class="rolinha" src="../arte/rolinha.webp?v=4" alt="" width="480" height="248">
+    <img class="sabia" src="../arte/sabia.webp?v=4" alt="" width="520" height="352">
+  </div>
+</footer>
+</body>
+</html>

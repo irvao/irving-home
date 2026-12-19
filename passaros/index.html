@@ -426,6 +426,22 @@ img{max-width:100%}
   .oc-cel{width:min(260px,80vw)}
   .oc-reab figcaption{max-width:280px;text-align:center}
 }
+
+/* botao para a pagina de historias, acima da lousa dos fregueses */
+.folhas{row-gap:74px;grid-template-rows:auto 1fr}
+.folhas>.historias{grid-column:1;grid-row:1}
+.folhas>.lista{grid-column:1;grid-row:2}
+.folhas>main{grid-column:2;grid-row:1 / span 2}
+.historias{display:block;padding:11px 16px 10px;border-radius:8px;text-align:center;text-decoration:none;color:#fff;background:linear-gradient(#2a4fb8,var(--cobalto) 55%,var(--cobalto-fundo));
+  box-shadow:inset 0 0 0 3px #f6f1e4,inset 0 0 0 5px var(--cobalto-fundo),0 12px 18px -8px #0008;transform:rotate(-1.2deg);transition:transform .2s}
+.historias b{display:block;font-family:var(--letreiro);font-weight:700;font-size:19px;letter-spacing:.08em;text-transform:uppercase;line-height:1.15}
+.historias small{display:block;font-family:var(--lapis);font-size:19px;color:var(--canario);line-height:1.1;margin-top:2px}
+.historias:hover{transform:rotate(0deg) scale(1.03)}
+@media (max-width:820px){
+  .folhas{row-gap:34px;grid-template-rows:none}
+  .folhas>.historias,.folhas>.lista,.folhas>main{grid-column:1;grid-row:auto}
+  .folhas>.historias{order:0;justify-self:center;width:min(340px,100%)}
+}
 </style>
 </head>
 <body>
@@ -442,6 +458,7 @@ img{max-width:100%}
 </header>
 <div class="salao">
   <div class="folhas">
+    <a class="historias" href="historias/"><b>Histórias e ocorrências</b><small>o macaco, a reforma e a reabertura</small></a>
     <aside class="lista" aria-labelledby="t-fregueses">
       <img class="pousado" src="arte/tico.webp?v=4" alt="" width="420" height="346">
       <div class="quadro">
@@ -468,40 +485,6 @@ img{max-width:100%}
     </div>
   </section>
 
-  <section class="livro" id="ocorrencias" aria-labelledby="t-livro">
-    <header class="livro-topo"><h2 id="t-livro">Livro de ocorrências</h2><p>O que já aconteceu no boteco, para não cair no esquecimento.</p></header>
-    <article class="ocorrencia" id="macaco-prego-2026-12-18" aria-labelledby="t-oc1">
-      <figure class="oc-cartaz"><img src="arte/somos-todos-canario.webp?v=1" alt="Canário-da-terra no muro, ao lado do milho, com o letreiro Somos todos canário" width="1056" height="928"></figure>
-      <div class="oc-papel">
-        <span class="oc-carimbo">Reaberto 19/12</span>
-        <p class="oc-num">Boletim de ocorrência nº 001 · 18/12/2026</p>
-        <h3 id="t-oc1">Macaco-prego depreda o Boteco do Canário</h3>
-        <p>Na tarde de sexta-feira, um macaco-prego subiu no muro, sentou no balcão como se fosse freguês antigo e, em menos de quatro minutos, desmontou o boteco inteiro. Ninguém se feriu. O tira-gosto, esse não sobreviveu.</p>
-        <ol class="oc-tempo">
-          <li><b>14h31</b>Chega pelo muro e já vai direto no milho do balcão.</li>
-          <li><b>14h32</b>Abraça o toldo listrado e arranca o telhado com placa e tudo.</li>
-          <li><b>14h34</b>Raspa o que sobrou de quirera no muro e vai embora sem pagar a conta.</li>
-          <li><b>19/12</b>Boteco reformado, preso de novo no muro e reaberto, com direito a comercial.</li>
-        </ol>
-        <p>Os fregueses ficaram de luto: o canário passava, procurava o balcão e não achava. No sábado, 19/12, o dono reformou, prendeu tudo de novo no muro e o boteco reabriu as portas.</p>
-        <p class="oc-fim">O boteco voltou mais forte. <em>Somos todos canário.</em></p>
-      </div>
-      <figure class="oc-video">
-        <video controls playsinline preload="none" poster="ocorrencia/capa.webp?v=1" width="1280" height="720">
-          <source src="ocorrencia/ataque.mp4?v=1" type="video/mp4">
-          Seu navegador não toca o vídeo. <a href="ocorrencia/ataque.mp4">Baixar a gravação</a>.
-        </video>
-        <figcaption><span class="rec">Câmera do muro · 18/12/2026</span><span>Gravação completa, 4 minutos, sem som</span></figcaption>
-      </figure>
-      <figure class="oc-reab">
-        <div class="oc-cel"><video controls playsinline preload="none" poster="ocorrencia/reabertura-capa.webp?v=1" width="720" height="1280">
-          <source src="ocorrencia/reabertura.mp4?v=1" type="video/mp4">
-          Seu navegador não toca o vídeo. <a href="ocorrencia/reabertura.mp4">Baixar o comercial</a>.
-        </video></div>
-        <figcaption><b>Desfecho</b><span>O comercial da reabertura.</span><small>19/12/2026 · 25 segundos, com som</small><em>Reaberto, e dessa vez é pra ficar.</em></figcaption>
-      </figure>
-    </article>
-  </section>
 </div>
 <footer class="rodape">
   <div class="rodape-dentro">
